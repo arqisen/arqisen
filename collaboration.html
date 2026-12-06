@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Institutional Collaboration | ARQISEN</title>
+
+<meta name="description"
+content="Explore research, academic, healthcare, technology and institutional collaboration opportunities with ARQISEN.">
+
+<meta name="theme-color" content="#080b16">
+
+<meta name="author" content="ARQISEN">
+
+<style>
+
+/* ==========================================
+   01. DESIGN SYSTEM
+========================================== */
+
+:root {
+
+    --bg: #080b16;
+    --bg2: #0c1120;
+
+    --card: #11182a;
+    --surface: #151e33;
+
+    --purple: #8657ff;
+    --purple-light: #a58aff;
+
+    --cyan: #56d9e9;
+
+    --white: #f5f6fb;
+    --muted: #a7b0c4;
+
+    --border: rgba(255,255,255,.09);
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* ==========================================
+   02. NAVIGATION
+========================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(8,11,22,.96);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 80px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--purple-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+
+    color: white;
+
+    border: 1px solid var(--border);
+
+    padding: 8px 13px;
+
+    border-radius: 7px;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   03. GENERAL COMPONENTS
+========================================== */
+
+section {
+    padding: 85px 0;
+}
+
+.alternate {
+    background: var(--bg2);
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.label {
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+
+}
+
+.title {
+    font-size: clamp(29px,4vw,43px);
+
+    line-height: 1.25;
+
+    margin: 13px 0 20px;
+
+    letter-spacing: -1px;
+
+}
+
+.description {
+    color: var(--muted);
+
+    max-width: 760px;
+
+    font-size: 14px;
+
+    line-height: 1.95;
+
+}
+
+.heading {
+    margin-bottom: 40px;
+}
+
+.heading.center {
+    text-align: center;
+}
+
+.heading.center .description {
+    margin: auto;
+}
+
+/* ==========================================
+   04. HERO
+========================================== */
+
+.hero {
+
+    padding: 105px 0;
+
+    background:
+
+    radial-gradient(
+        circle at 80% 20%,
+        rgba(134,87,255,.19),
+        transparent 42%
+    ),
+
+    radial-gradient(
+        circle at 10% 90%,
+        rgba(86,217,233,.07),
+        transparent 35%
+    );
+
+}
+
+.hero h1 {
+
+    font-size: clamp(42px,7vw,72px);
+
+    line-height: 1.15;
+
+    letter-spacing: -3px;
+
+    margin: 22px 0;
+
+}
+
+.hero h1 span {
+
+    background: linear-gradient(
+        100deg,
+        #a58aff,
+        #56d9e9
+    );
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+.hero p {
+
+    max-width: 780px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+.hero-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 28px;
+
+}
+
+.tag {
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    color: #c5b3ff;
+
+    border: 1px solid rgba(134,87,255,.25);
+
+    background: rgba(134,87,255,.10);
+
+    font-size: 11px;
+
+}
+
+/* ==========================================
+   05. COLLABORATION CATEGORIES
+========================================== */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 19px;
+
+}
+
+.card {
+
+    padding: 29px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    transition: .3s;
+
+}
+
+.card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--purple);
+
+}
+
+.card-icon {
+
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(134,87,255,.14);
+
+    border-radius: 11px;
+
+    font-size: 21px;
+
+    margin-bottom: 21px;
+
+}
+
+.card h3 {
+
+    font-size: 17px;
+
+    margin-bottom: 11px;
+
+}
+
+.card p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+.card-code {
+
+    display: block;
+
+    color: var(--cyan);
+
+    margin-top: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+}
+
+/* ==========================================
+   06. COLLABORATION MODELS
+========================================== */
+
+.models-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 19px;
+
+}
+
+.model-card {
+
+    padding: 27px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+}
+
+.model-card h3 {
+
+    font-size: 17px;
+
+    margin-bottom: 12px;
+
+}
+
+.model-card p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+/* ==========================================
+   07. COLLABORATION PROCESS
+========================================== */
+
+.process-list {
+
+    display: grid;
+
+    gap: 15px;
+
+}
+
+.process-step {
+
+    display: grid;
+
+    grid-template-columns: 60px 1fr;
+
+    gap: 20px;
+
+    align-items: start;
+
+    padding: 23px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+}
+
+.step-number {
+
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(134,87,255,.15);
+
+    border: 1px solid rgba(134,87,255,.25);
+
+    color: var(--purple-light);
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+}
+
+.process-step h3 {
+
+    font-size: 16px;
+
+    margin-bottom: 7px;
+
+}
+
+.process-step p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+/* ==========================================
+   08. PARTNERSHIP AREAS
+========================================== */
+
+.opportunity-list {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 15px;
+
+}
+
+.opportunity {
+
+    padding: 23px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+.opportunity h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 9px;
+
+}
+
+.opportunity p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+/* ==========================================
+   09. GOVERNANCE
+========================================== */
+
+.governance-list {
+
+    display: grid;
+
+    gap: 13px;
+
+}
+
+.governance-item {
+
+    padding: 21px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+}
+
+.governance-item h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+
+}
+
+.governance-item p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+/* ==========================================
+   10. STATUS
+========================================== */
+
+.status {
+
+    display: inline-block;
+
+    background: rgba(86,217,233,.09);
+
+    border: 1px solid rgba(86,217,233,.17);
+
+    color: var(--cyan);
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: .7px;
+
+}
+
+.notice {
+
+    padding: 26px;
+
+    background: rgba(134,87,255,.08);
+
+    border-left: 3px solid var(--purple);
+
+    border-radius: 8px;
+
+}
+
+.notice p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+/* ==========================================
+   11. CONTACT
+========================================== */
+
+.contact-box {
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+}
+
+.contact-box h2 {
+
+    font-size: clamp(25px,4vw,36px);
+
+    margin: 16px 0;
+
+}
+
+.contact-box p {
+
+    color: var(--muted);
+
+    max-width: 650px;
+
+    font-size: 13px;
+
+    margin: auto;
+
+}
+
+.contact-button {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 13px 23px;
+
+    background: var(--purple);
+
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+.contact-button:hover {
+
+    background: #7040ef;
+
+}
+
+/* ==========================================
+   12. FOOTER
+========================================== */
+
+footer {
+
+    padding: 38px 0;
+
+    background: #060913;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.footer-content {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+.footer-logo {
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+}
+
+.footer-logo span {
+
+    color: var(--purple-light);
+
+}
+
+.footer-content p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+.footer-bottom {
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 20px;
+
+    margin-top: 25px;
+
+}
+
+.footer-bottom p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.9;
+
+}
+
+/* ==========================================
+   13. RESPONSIVE
+========================================== */
+
+@media(max-width:900px) {
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:750px) {
+
+    .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 80px;
+
+        left: 0;
+
+        right: 0;
+
+        background: var(--bg2);
+
+        padding: 26px 5%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .grid,
+    .models-grid,
+    .opportunity-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .contact-box {
+        padding: 30px 20px;
+    }
+
+    .process-step {
+        grid-template-columns: 43px 1fr;
+        gap: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header>
+
+<div class="container navbar">
+
+<a href="index.html" class="logo">
+ARQISEN<span>.</span>
+</a>
+
+<button
+class="menu-toggle"
+id="menuToggle"
+aria-label="Toggle navigation"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+
+<ul class="nav-links" id="navLinks">
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="research.html">Research</a>
+</li>
+
+<li>
+<a href="benchmarking.html">Benchmarking</a>
+</li>
+
+<li>
+<a href="publications.html">Publications</a>
+</li>
+
+<li>
+<a href="collaboration.html" class="active">
+Collaboration
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="label">
+ARQISEN / INSTITUTIONAL ENGAGEMENT
+</div>
+
+<h1>
+
+Building Knowledge.<br>
+
+<span>Advancing Together.</span>
+
+</h1>
+
+<p>
+
+ARQISEN recognises that meaningful research
+and innovation require collaboration,
+interdisciplinary knowledge and responsible
+engagement with relevant institutions.
+
+We aim to build appropriate relationships
+with academic institutions, healthcare
+organisations, research centres, NGOs and
+technology organisations to investigate
+challenges and explore practical solutions.
+
+</p>
+
+<div class="hero-tags">
+
+<span class="tag">Academic Collaboration</span>
+
+<span class="tag">Research Partnerships</span>
+
+<span class="tag">Healthcare Institutions</span>
+
+<span class="tag">NGO Engagement</span>
+
+<span class="tag">Technology Partnerships</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     OVERVIEW
+========================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+01 / COLLABORATION OVERVIEW
+</div>
+
+<h2 class="title">
+Research becomes stronger through collaboration.
+</h2>
+
+<p class="description">
+
+ARQISEN seeks to engage with organisations
+that can contribute domain expertise,
+research guidance, implementation knowledge,
+technology capabilities and institutional
+perspectives.
+
+Our collaboration approach will be based
+on clearly defined objectives, mutual
+understanding, appropriate permissions
+and transparent responsibilities.
+
+</p>
+
+</div>
+
+
+<div class="notice">
+
+<p>
+
+<strong>Our approach:</strong>
+
+Collaboration opportunities will be evaluated
+based on their relevance to the research problem,
+potential contribution, feasibility, ethical
+requirements and expected outcomes.
+
+Publication of this portal does not imply
+that ARQISEN has an existing institutional
+partnership.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     COLLABORATION CATEGORIES
+========================================== -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+02 / COLLABORATION CATEGORIES
+</div>
+
+<h2 class="title">
+Who we aim to collaborate with.
+</h2>
+
+<p class="description">
+
+We intend to develop engagement across
+multiple sectors, depending on the needs
+of individual research programmes.
+
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<div class="card-icon">🎓</div>
+
+<h3>Academic Institutions</h3>
+
+<p>
+
+Universities, colleges, academic departments
+and teaching institutions interested in
+research guidance, academic collaboration
+and interdisciplinary projects.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / ACADEMIC
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">✚</div>
+
+<h3>Healthcare Institutions</h3>
+
+<p>
+
+Government hospitals, medical colleges,
+healthcare organisations and hospitals
+interested in healthcare systems research,
+operational improvement and innovation.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / HEALTHCARE
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🔬</div>
+
+<h3>Research Organisations</h3>
+
+<p>
+
+Research centres, laboratories,
+scientific organisations and independent
+research groups working on relevant
+scientific and applied research.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / RESEARCH
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🌱</div>
+
+<h3>NGOs & Nonprofits</h3>
+
+<p>
+
+Non-governmental organisations,
+community organisations and social-impact
+initiatives addressing education,
+healthcare, infrastructure and other
+societal challenges.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / SOCIAL IMPACT
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">⚙</div>
+
+<h3>Technology Organisations</h3>
+
+<p>
+
+Technology developers, engineering
+organisations and innovation teams
+interested in developing or evaluating
+practical technology-based solutions.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / TECHNOLOGY
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">🌐</div>
+
+<h3>Knowledge Partners</h3>
+
+<p>
+
+Subject-matter experts, professional
+communities, research networks and
+organisations willing to contribute
+knowledge and relevant expertise.
+
+</p>
+
+<span class="card-code">
+PARTNERSHIP / KNOWLEDGE
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     COLLABORATION MODELS
+========================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+03 / COLLABORATION MODELS
+</div>
+
+<h2 class="title">
+Different ways to work together.
+</h2>
+
+<p class="description">
+
+The nature of collaboration will depend
+on the project, participating organisations
+and their respective capabilities.
+
+</p>
+
+</div>
+
+
+<div class="models-grid">
+
+
+<div class="model-card">
+
+<h3>Academic Research Guidance</h3>
+
+<p>
+
+Academic professionals may provide guidance
+on research questions, literature reviews,
+methodology, statistical approaches and
+interpretation of findings.
+
+</p>
+
+</div>
+
+
+<div class="model-card">
+
+<h3>Joint Research Initiatives</h3>
+
+<p>
+
+Eligible organisations may explore
+joint research programmes where objectives,
+responsibilities, authorship, governance
+and required approvals are clearly defined.
+
+</p>
+
+</div>
+
+
+<div class="model-card">
+
+<h3>Technical Development</h3>
+
+<p>
+
+Technical partners may contribute expertise
+in software, engineering, data systems,
+prototyping, testing and technology evaluation.
+
+</p>
+
+</div>
+
+
+<div class="model-card">
+
+<h3>Field Implementation</h3>
+
+<p>
+
+Relevant organisations may help assess
+whether a validated solution can be
+appropriately piloted and evaluated
+in a real-world setting.
+
+</p>
+
+</div>
+
+
+<div class="model-card">
+
+<h3>Knowledge Exchange</h3>
+
+<p>
+
+Share relevant expertise, existing
+research, implementation experiences
+and domain-specific knowledge.
+
+</p>
+
+</div>
+
+
+<div class="model-card">
+
+<h3>Social Impact Collaboration</h3>
+
+<p>
+
+Explore initiatives addressing community
+needs, accessibility, service delivery
+and measurable social outcomes.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     RESEARCH FOCUS
+========================================== -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+04 / CURRENT COLLABORATION PRIORITIES
+</div>
+
+<h2 class="title">
+Areas requiring institutional engagement.
+</h2>
+
+<p class="description">
+
+Our initial research programme is focused
+on outpatient patient flow in government
+hospitals. Future collaboration priorities
+will be based on validated research needs.
+
+</p>
+
+</div>
+
+
+<div class="opportunity-list">
+
+
+<div class="opportunity">
+
+<h3>Healthcare Systems Research</h3>
+
+<p>
+
+Academic guidance and appropriate hospital
+engagement for investigation of outpatient
+department processes and waiting-time
+bottlenecks.
+
+</p>
+
+</div>
+
+
+<div class="opportunity">
+
+<h3>Educational Research</h3>
+
+<p>
+
+Research guidance and collaboration
+related to educational accessibility,
+learning resources and institutional
+processes.
+
+</p>
+
+</div>
+
+
+<div class="opportunity">
+
+<h3>Infrastructure Research</h3>
+
+<p>
+
+Technical and institutional knowledge
+related to roads, drainage, sanitation
+and public infrastructure.
+
+</p>
+
+</div>
+
+
+<div class="opportunity">
+
+<h3>Science & Technology</h3>
+
+<p>
+
+Research collaborations involving
+scientific exploration, applied science,
+engineering and technological development.
+
+</p>
+
+</div>
+
+
+<div class="opportunity">
+
+<h3>Public Systems</h3>
+
+<p>
+
+Engagement to understand public service
+accessibility, administrative processes
+and operational efficiency.
+
+</p>
+
+</div>
+
+
+<div class="opportunity">
+
+<h3>Social Innovation</h3>
+
+<p>
+
+Community engagement and partnerships
+focused on practical, accessible
+and sustainable solutions.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     PROCESS
+========================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+05 / PARTNERSHIP DEVELOPMENT PROCESS
+</div>
+
+<h2 class="title">
+From initial contact to collaboration.
+</h2>
+
+<p class="description">
+
+ARQISEN will follow a structured process
+to ensure that prospective partnerships
+have clear objectives and appropriate
+institutional arrangements.
+
+</p>
+
+</div>
+
+
+<div class="process-list">
+
+
+<div class="process-step">
+
+<div class="step-number">01</div>
+
+<div>
+
+<h3>Initial Engagement</h3>
+
+<p>
+
+An organisation or individual expresses
+interest in exploring a potential
+collaboration.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">02</div>
+
+<div>
+
+<h3>Relevance Assessment</h3>
+
+<p>
+
+Examine the relationship between the
+proposed collaboration and ARQISEN's
+research objectives.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">03</div>
+
+<div>
+
+<h3>Concept Development</h3>
+
+<p>
+
+Prepare a concept note explaining
+the purpose, scope, expected contribution
+and proposed activities.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">04</div>
+
+<div>
+
+<h3>Scope and Responsibilities</h3>
+
+<p>
+
+Clarify the responsibilities, resources,
+roles, timelines and expectations
+of participating parties.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">05</div>
+
+<div>
+
+<h3>Governance and Approvals</h3>
+
+<p>
+
+Address applicable institutional,
+ethical, legal, data-protection
+and administrative requirements.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">06</div>
+
+<div>
+
+<h3>Formal Collaboration</h3>
+
+<p>
+
+Proceed only after required agreements,
+permissions and approvals are in place.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="process-step">
+
+<div class="step-number">07</div>
+
+<div>
+
+<h3>Evaluation and Reporting</h3>
+
+<p>
+
+Assess progress, document outcomes,
+identify limitations and record
+lessons learned.
+
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     GOVERNANCE
+========================================== -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+06 / GOVERNANCE & RESPONSIBILITY
+</div>
+
+<h2 class="title">
+Responsible institutional engagement.
+</h2>
+
+<p class="description">
+
+Professional collaboration requires
+transparent communication, defined
+responsibilities and respect for
+applicable requirements.
+
+</p>
+
+</div>
+
+
+<div class="governance-list">
+
+
+<div class="governance-item">
+
+<h3>Institutional Permissions</h3>
+
+<p>
+
+Research activities in hospitals,
+universities and other institutions
+will be undertaken only with the
+permissions required by the institution.
+
+</p>
+
+</div>
+
+
+<div class="governance-item">
+
+<h3>Research Ethics</h3>
+
+<p>
+
+Research involving human participants
+will follow applicable ethics review,
+consent and research-governance
+requirements.
+
+</p>
+
+</div>
+
+
+<div class="governance-item">
+
+<h3>Data Confidentiality</h3>
+
+<p>
+
+Confidential institutional information
+and personal data will not be publicly
+disclosed without appropriate authority
+and lawful basis.
+
+</p>
+
+</div>
+
+
+<div class="governance-item">
+
+<h3>Roles and Responsibilities</h3>
+
+<p>
+
+Each collaboration should define
+the respective responsibilities,
+decision-making processes and
+accountability arrangements.
+
+</p>
+
+</div>
+
+
+<div class="governance-item">
+
+<h3>Intellectual Property</h3>
+
+<p>
+
+Ownership, licensing, authorship,
+publication rights and permitted
+use of jointly developed materials
+should be agreed in advance.
+
+</p>
+
+</div>
+
+
+<div class="governance-item">
+
+<h3>Transparent Communication</h3>
+
+<p>
+
+No partnership, institutional
+endorsement or research approval
+will be publicly claimed without
+appropriate authorisation.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     COLLABORATION STATUS
+========================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="heading">
+
+<div class="label">
+07 / ORGANISATIONAL STATUS
+</div>
+
+<h2 class="title">
+Building the collaboration framework.
+</h2>
+
+</div>
+
+
+<div class="notice">
+
+<span class="status">
+FRAMEWORK ESTABLISHED — PARTNERSHIPS NOT YET CONFIRMED
+</span>
+
+<p style="margin-top:16px">
+
+ARQISEN is developing its institutional
+engagement framework. The categories,
+processes and opportunities described
+on this page represent proposed areas
+of collaboration.
+
+No hospital, university, NGO, research
+institution or company is represented
+as an existing partner unless a formal
+relationship has been independently
+established and authorised for public
+disclosure.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+     CONTACT
+========================================== -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="contact-box">
+
+<div class="label">
+08 / CONNECT WITH ARQISEN
+</div>
+
+<h2>
+Let's explore meaningful collaboration.
+</h2>
+
+<p>
+
+We welcome genuine enquiries from academic
+institutions, research organisations,
+healthcare institutions, NGOs and
+technology partners interested in
+research and innovation.
+
+</p>
+
+<div>
+
+<span class="status" style="margin-top:22px">
+
+OFFICIAL CONTACT CHANNEL TO BE ACTIVATED
+
+</span>
+
+</div>
+
+<p style="margin-top:18px;font-size:11px">
+
+An official organisational contact email
+will be published after it is established.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-content">
+
+<div class="footer-logo">
+ARQISEN<span>.</span>
+</div>
+
+<p>
+Research. Discover. Innovate. Transform.
+</p>
+
+<p>
+© <span id="year"></span> ARQISEN.
+</p>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>
+
+Applied Research, Quality, Innovation,
+Science, Evidence & Novelty.
+
+</p>
+
+<p style="margin-top:8px">
+
+Independent Research & Innovation Initiative.
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navLinks =
+document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const opened =
+        navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+        opened ? "×" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(opened)
+    );
+
+});
+
+
+document.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+
+document.getElementById("year")
+.textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+
+</html>
