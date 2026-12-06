@@ -1,0 +1,3597 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         ARQISEN | OFFICIAL WEBSITE
+         Version: 1.0
+         Platform: GitHub Pages
+         ========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080b16">
+
+    <meta name="description"
+          content="ARQISEN is an independent research and innovation initiative advancing applied research, science, technology and evidence-based solutions to real-world challenges.">
+
+    <meta name="keywords"
+          content="ARQISEN, applied research, innovation, science, technology, healthcare research, education, infrastructure, social innovation">
+
+    <meta name="author" content="ARQISEN">
+
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title"
+          content="ARQISEN | Research. Discover. Innovate. Transform.">
+
+    <meta property="og:description"
+          content="An independent research and innovation initiative focused on understanding challenges and developing practical solutions.">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:url"
+          content="https://arqisen.github.io/">
+
+    <title>
+        ARQISEN | Applied Research, Quality, Innovation, Science, Evidence & Novelty
+    </title>
+
+    <link rel="canonical"
+          href="https://arqisen.github.io/">
+
+    <style>
+
+    /* ==========================================
+       01. DESIGN SYSTEM
+       ========================================== */
+
+    :root {
+
+        --background: #080b16;
+        --background-secondary: #0c1120;
+
+        --surface: #11182a;
+        --surface-light: #151e33;
+        --surface-hover: #1a2540;
+
+        --primary: #8657ff;
+        --primary-light: #a58aff;
+        --primary-dark: #6639d9;
+
+        --cyan: #56d9e9;
+
+        --text: #f5f6fb;
+        --text-secondary: #a7b0c4;
+        --text-muted: #707c94;
+
+        --border: rgba(255,255,255,0.09);
+
+        --gradient: linear-gradient(
+            110deg,
+            #a58aff 0%,
+            #8657ff 45%,
+            #56d9e9 100%
+        );
+
+        --radius-small: 8px;
+        --radius-medium: 14px;
+        --radius-large: 22px;
+
+        --container: 1160px;
+
+        --transition: all .3s ease;
+
+    }
+
+
+    /* ==========================================
+       02. RESET AND GLOBAL STYLES
+       ========================================== */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 95px;
+    }
+
+    body {
+
+        background: var(--background);
+
+        color: var(--text);
+
+        font-family:
+            Inter,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Arial,
+            sans-serif;
+
+        line-height: 1.7;
+
+        overflow-x: hidden;
+
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    img, svg {
+        max-width: 100%;
+    }
+
+    ::selection {
+        background: var(--primary);
+        color: white;
+    }
+
+    .container {
+
+        width: min(
+            var(--container),
+            90%
+        );
+
+        margin: auto;
+
+    }
+
+    .gradient-text {
+
+        background: var(--gradient);
+
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        color: transparent;
+
+    }
+
+    .section-padding {
+        padding: 105px 0;
+    }
+
+    .section-label {
+
+        display: inline-block;
+
+        color: var(--cyan);
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        letter-spacing: 3px;
+
+        text-transform: uppercase;
+
+        margin-bottom: 17px;
+
+    }
+
+    .section-title {
+
+        font-size: clamp(30px, 4.5vw, 47px);
+
+        line-height: 1.2;
+
+        letter-spacing: -1.6px;
+
+        font-weight: 750;
+
+        margin-bottom: 20px;
+
+    }
+
+    .section-description {
+
+        color: var(--text-secondary);
+
+        max-width: 720px;
+
+        font-size: 15px;
+
+        line-height: 1.9;
+
+    }
+
+    .section-heading {
+        margin-bottom: 48px;
+    }
+
+    .section-heading.center {
+        text-align: center;
+    }
+
+    .section-heading.center
+    .section-description {
+        margin: auto;
+    }
+
+    .divider {
+        height: 1px;
+        background: var(--border);
+    }
+
+
+    /* ==========================================
+       03. ACCESSIBILITY
+       ========================================== */
+
+    .skip-link {
+
+        position: absolute;
+
+        top: -100px;
+        left: 20px;
+
+        z-index: 5000;
+
+        background: var(--primary);
+
+        color: white;
+
+        padding: 12px 20px;
+
+        border-radius: 8px;
+
+    }
+
+    .skip-link:focus {
+        top: 15px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+
+        outline: 2px solid var(--cyan);
+
+        outline-offset: 4px;
+
+    }
+
+
+    /* ==========================================
+       04. TOP HEADER
+       ========================================== */
+
+    .topbar {
+
+        background: #0a0e1a;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .topbar-inner {
+
+        min-height: 35px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 15px;
+
+    }
+
+    .topbar p {
+
+        color: var(--text-muted);
+
+        font-size: 10px;
+
+        letter-spacing: 1.2px;
+
+    }
+
+    .topbar-status {
+
+        color: var(--cyan) !important;
+
+    }
+
+
+    /* ==========================================
+       05. NAVIGATION
+       ========================================== */
+
+    .header {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 1000;
+
+        background: rgba(8,11,22,.94);
+
+        backdrop-filter: blur(18px);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .navbar {
+
+        height: 82px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+    }
+
+    .brand {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+    }
+
+    .brand-mark {
+
+        width: 42px;
+        height: 42px;
+
+        display: grid;
+
+        place-items: center;
+
+        border-radius: 11px;
+
+        background: linear-gradient(
+            140deg,
+            rgba(134,87,255,.25),
+            rgba(81,217,232,.12)
+        );
+
+        border: 1px solid rgba(165,138,255,.3);
+
+    }
+
+    .brand-mark svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .brand-name {
+
+        font-size: 23px;
+
+        font-weight: 900;
+
+        letter-spacing: 2.6px;
+
+    }
+
+    .brand-name span {
+        color: var(--primary-light);
+    }
+
+    .brand-subtitle {
+
+        color: var(--text-muted);
+
+        font-size: 8px;
+
+        letter-spacing: 1.8px;
+
+        display: block;
+
+        margin-top: -5px;
+
+    }
+
+    .nav-links {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 27px;
+
+        list-style: none;
+
+    }
+
+    .nav-links a {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        transition: var(--transition);
+
+    }
+
+    .nav-links a:hover {
+        color: white;
+    }
+
+    .nav-cta {
+
+        background: var(--primary);
+
+        padding: 11px 19px;
+
+        border-radius: 7px;
+
+        color: white !important;
+
+        transition: var(--transition);
+
+    }
+
+    .nav-cta:hover {
+        background: var(--primary-dark);
+    }
+
+    .menu-toggle {
+
+        display: none;
+
+        background: none;
+
+        border: 1px solid var(--border);
+
+        color: white;
+
+        border-radius: 8px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 21px;
+
+        cursor: pointer;
+
+    }
+
+
+    /* ==========================================
+       06. HERO SECTION
+       ========================================== */
+
+    .hero {
+
+        min-height: 690px;
+
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+
+        overflow: hidden;
+
+        background:
+
+            radial-gradient(
+                ellipse at 80% 30%,
+                rgba(134,87,255,.20),
+                transparent 42%
+            ),
+
+            radial-gradient(
+                ellipse at 15% 85%,
+                rgba(86,217,233,.09),
+                transparent 38%
+            );
+
+    }
+
+    .hero::before {
+
+        content: "";
+
+        position: absolute;
+
+        inset: 0;
+
+        pointer-events: none;
+
+        opacity: .15;
+
+        background-image:
+
+            linear-gradient(
+                rgba(255,255,255,.035) 1px,
+                transparent 1px
+            ),
+
+            linear-gradient(
+                90deg,
+                rgba(255,255,255,.035) 1px,
+                transparent 1px
+            );
+
+        background-size: 55px 55px;
+
+        mask-image: linear-gradient(
+            to bottom,
+            black,
+            transparent 95%
+        );
+
+    }
+
+    .hero-content {
+
+        position: relative;
+
+        z-index: 2;
+
+        max-width: 760px;
+
+        padding: 100px 0 115px;
+
+    }
+
+    .hero-tag {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 9px 16px;
+
+        border: 1px solid rgba(165,138,255,.3);
+
+        background: rgba(134,87,255,.09);
+
+        border-radius: 40px;
+
+        color: var(--primary-light);
+
+        font-size: 10px;
+
+        letter-spacing: 1.8px;
+
+        text-transform: uppercase;
+
+        font-weight: 700;
+
+        margin-bottom: 32px;
+
+    }
+
+    .hero-tag-dot {
+
+        width: 7px;
+        height: 7px;
+
+        border-radius: 50%;
+
+        background: var(--cyan);
+
+        box-shadow: 0 0 12px var(--cyan);
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(53px, 8vw, 91px);
+
+        line-height: 1.05;
+
+        letter-spacing: -4.5px;
+
+        font-weight: 850;
+
+        margin-bottom: 27px;
+
+    }
+
+    .hero h1 span {
+        display: inline-block;
+    }
+
+    .hero-description {
+
+        max-width: 660px;
+
+        font-size: 16px;
+
+        color: var(--text-secondary);
+
+        line-height: 1.95;
+
+        margin-bottom: 35px;
+
+    }
+
+    .hero-buttons {
+
+        display: flex;
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .button {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 10px;
+
+        padding: 14px 23px;
+
+        border-radius: 8px;
+
+        font-size: 13px;
+
+        font-weight: 750;
+
+        transition: var(--transition);
+
+    }
+
+    .button-primary {
+
+        background: var(--primary);
+
+        color: white;
+
+    }
+
+    .button-primary:hover {
+
+        background: var(--primary-dark);
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 10px 35px rgba(134,87,255,.22);
+
+    }
+
+    .button-outline {
+
+        border: 1px solid var(--border);
+
+        color: var(--text);
+
+        background: rgba(255,255,255,.015);
+
+    }
+
+    .button-outline:hover {
+
+        border-color: var(--purple);
+
+        background: rgba(134,87,255,.08);
+
+    }
+
+    .hero-bottom {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 22px;
+
+        flex-wrap: wrap;
+
+        margin-top: 54px;
+
+    }
+
+    .hero-bottom-item {
+
+        color: var(--text-muted);
+
+        font-size: 10px;
+
+        letter-spacing: 1.1px;
+
+        text-transform: uppercase;
+
+    }
+
+    .hero-bottom-separator {
+
+        width: 4px;
+        height: 4px;
+
+        background: var(--purple-light);
+
+        border-radius: 50%;
+
+    }
+
+
+    /* ==========================================
+       07. ORGANISATIONAL IDENTITY
+       ========================================== */
+
+    .identity-strip {
+
+        background: var(--surface);
+
+        border-top: 1px solid var(--border);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .identity-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 30px;
+
+        padding: 34px 0;
+
+    }
+
+    .identity-item {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 15px;
+
+    }
+
+    .identity-symbol {
+
+        width: 43px;
+        height: 43px;
+
+        display: grid;
+
+        place-items: center;
+
+        border-radius: 10px;
+
+        color: var(--cyan);
+
+        background: rgba(86,217,233,.08);
+
+        border: 1px solid rgba(86,217,233,.13);
+
+        font-size: 18px;
+
+    }
+
+    .identity-item h4 {
+
+        font-size: 12px;
+
+        margin-bottom: 3px;
+
+    }
+
+    .identity-item p {
+
+        font-size: 10px;
+
+        color: var(--text-muted);
+
+    }
+
+
+    /* ==========================================
+       08. ABOUT ARQISEN
+       ========================================== */
+
+    .about-grid {
+
+        display: grid;
+
+        grid-template-columns: 1.15fr .85fr;
+
+        align-items: center;
+
+        gap: 75px;
+
+    }
+
+    .about-copy p {
+
+        color: var(--text-secondary);
+
+        font-size: 14px;
+
+        line-height: 2;
+
+        margin-bottom: 18px;
+
+    }
+
+    .about-panel {
+
+        padding: 37px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: var(--radius-large);
+
+        position: relative;
+
+        overflow: hidden;
+
+    }
+
+    .about-panel::after {
+
+        content: "";
+
+        position: absolute;
+
+        width: 180px;
+        height: 180px;
+
+        border-radius: 50%;
+
+        right: -100px;
+        top: -100px;
+
+        background: rgba(134,87,255,.15);
+
+        filter: blur(30px);
+
+    }
+
+    .about-panel h3 {
+
+        font-size: 27px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .about-panel-subtitle {
+
+        color: var(--cyan);
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+
+        margin-bottom: 28px;
+
+    }
+
+    .acronym-list {
+
+        display: grid;
+
+        gap: 15px;
+
+        position: relative;
+
+        z-index: 2;
+
+    }
+
+    .acronym-row {
+
+        display: flex;
+
+        gap: 13px;
+
+        align-items: center;
+
+    }
+
+    .acronym-letter {
+
+        width: 34px;
+        height: 34px;
+
+        display: grid;
+
+        place-items: center;
+
+        background: rgba(134,87,255,.13);
+
+        border: 1px solid rgba(165,138,255,.2);
+
+        border-radius: 8px;
+
+        color: var(--primary-light);
+
+        font-weight: 800;
+
+    }
+
+    .acronym-row p {
+
+        font-size: 12px;
+
+        color: var(--text-secondary);
+
+    }
+
+    .acronym-row strong {
+        color: white;
+    }
+
+
+    /* ==========================================
+       09. MISSION AND VISION
+       ========================================== */
+
+    .mission-section {
+
+        background: var(--background-secondary);
+
+        border-top: 1px solid var(--border);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .mission-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 22px;
+
+    }
+
+    .mission-card {
+
+        background: var(--surface);
+
+        padding: 37px;
+
+        border: 1px solid var(--border);
+
+        border-radius: var(--radius-medium);
+
+        transition: var(--transition);
+
+    }
+
+    .mission-card:hover {
+
+        border-color: rgba(165,138,255,.4);
+
+        transform: translateY(-4px);
+
+    }
+
+    .card-index {
+
+        color: var(--cyan);
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+    }
+
+    .mission-card h3 {
+
+        font-size: 25px;
+
+        margin: 17px 0 13px;
+
+    }
+
+    .mission-card p {
+
+        color: var(--text-secondary);
+
+        font-size: 14px;
+
+        line-height: 1.95;
+
+    }
+
+
+    /* ==========================================
+       10. PURPOSE AND OBJECTIVES
+       ========================================== */
+
+    .objectives-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 17px;
+
+    }
+
+    .objective-card {
+
+        padding: 26px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+    }
+
+    .objective-number {
+
+        display: block;
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+        color: var(--purple-light);
+
+        margin-bottom: 19px;
+
+        font-weight: 800;
+
+    }
+
+    .objective-card h3 {
+
+        font-size: 16px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .objective-card p {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        line-height: 1.9;
+
+    }
+
+
+    /* ==========================================
+       11. RESEARCH DOMAINS
+       ========================================== */
+
+    .domains-section {
+
+        background: var(--background-secondary);
+
+        border-top: 1px solid var(--border);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .domains-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 19px;
+
+    }
+
+    .domain-card {
+
+        padding: 31px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: var(--radius-medium);
+
+        transition: var(--transition);
+
+        position: relative;
+
+        overflow: hidden;
+
+    }
+
+    .domain-card:hover {
+
+        transform: translateY(-5px);
+
+        border-color: rgba(134,87,255,.55);
+
+    }
+
+    .domain-icon {
+
+        width: 49px;
+        height: 49px;
+
+        border-radius: 12px;
+
+        display: grid;
+
+        place-items: center;
+
+        margin-bottom: 25px;
+
+        background: rgba(134,87,255,.13);
+
+        color: var(--primary-light);
+
+        font-size: 21px;
+
+    }
+
+    .domain-card h3 {
+
+        font-size: 18px;
+
+        margin-bottom: 12px;
+
+    }
+
+    .domain-card p {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        line-height: 1.9;
+
+        min-height: 68px;
+
+    }
+
+    .domain-number {
+
+        display: inline-block;
+
+        margin-top: 22px;
+
+        font-size: 10px;
+
+        color: var(--cyan);
+
+        letter-spacing: 1.5px;
+
+    }
+
+
+    /* ==========================================
+       12. RESEARCH METHODOLOGY
+       ========================================== */
+
+    .method-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(6, 1fr);
+
+        gap: 12px;
+
+    }
+
+    .method-card {
+
+        padding: 22px 15px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: 11px;
+
+        min-height: 155px;
+
+    }
+
+    .method-card span {
+
+        color: var(--cyan);
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+        font-weight: 800;
+
+    }
+
+    .method-card h4 {
+
+        margin-top: 16px;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+
+    }
+
+
+    /* ==========================================
+       13. GLOBAL BENCHMARKING
+       ========================================== */
+
+    .benchmark-section {
+
+        background: var(--background-secondary);
+
+        border-top: 1px solid var(--border);
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .benchmark-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 25px;
+
+        align-items: center;
+
+    }
+
+    .benchmark-copy p {
+
+        color: var(--text-secondary);
+
+        font-size: 14px;
+
+        line-height: 2;
+
+        margin-bottom: 20px;
+
+    }
+
+    .benchmark-panel {
+
+        padding: 32px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: var(--radius-large);
+
+    }
+
+    .benchmark-item {
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .benchmark-item:last-child {
+        border-bottom: none;
+    }
+
+    .benchmark-item h4 {
+
+        font-size: 13px;
+
+        margin-bottom: 5px;
+
+    }
+
+    .benchmark-item p {
+
+        color: var(--text-muted);
+
+        font-size: 11px;
+
+    }
+
+    .benchmark-note {
+
+        margin-top: 24px;
+
+        padding: 17px;
+
+        border-left: 3px solid var(--cyan);
+
+        background: rgba(86,217,233,.06);
+
+        border-radius: 5px;
+
+    }
+
+    .benchmark-note p {
+
+        font-size: 11px;
+
+        color: var(--text-secondary);
+
+    }
+
+
+    /* ==========================================
+       14. FEATURED RESEARCH
+       ========================================== */
+
+    .featured-card {
+
+        background: linear-gradient(
+            125deg,
+            #151d35,
+            #11182a
+        );
+
+        border: 1px solid rgba(165,138,255,.22);
+
+        border-radius: var(--radius-large);
+
+        padding: 44px;
+
+        position: relative;
+
+        overflow: hidden;
+
+    }
+
+    .featured-card::after {
+
+        content: "";
+
+        position: absolute;
+
+        width: 300px;
+        height: 300px;
+
+        right: -140px;
+        bottom: -160px;
+
+        background: rgba(134,87,255,.16);
+
+        border-radius: 50%;
+
+        filter: blur(55px);
+
+    }
+
+    .featured-content {
+
+        position: relative;
+
+        z-index: 2;
+
+        max-width: 780px;
+
+    }
+
+    .featured-badge {
+
+        display: inline-flex;
+
+        padding: 7px 13px;
+
+        border-radius: 30px;
+
+        background: rgba(86,217,233,.09);
+
+        color: var(--cyan);
+
+        border: 1px solid rgba(86,217,233,.18);
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+
+        margin-bottom: 24px;
+
+    }
+
+    .featured-code {
+
+        color: var(--primary-light);
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 12px;
+
+    }
+
+    .featured-card h3 {
+
+        font-size: clamp(25px, 4vw, 36px);
+
+        line-height: 1.35;
+
+        margin-bottom: 18px;
+
+    }
+
+    .featured-card p {
+
+        color: var(--text-secondary);
+
+        font-size: 14px;
+
+        line-height: 1.95;
+
+        margin-bottom: 26px;
+
+    }
+
+
+    /* ==========================================
+       15. CORE PRINCIPLES
+       ========================================== */
+
+    .principles-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 15px;
+
+    }
+
+    .principle-card {
+
+        padding: 25px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+
+        border-radius: 11px;
+
+    }
+
+    .principle-card h4 {
+
+        font-size: 14px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .principle-card p {
+
+        font-size: 11px;
+
+        color: var(--text-secondary);
+
+        line-height: 1.9;
+
+    }
+
+
+    /* ==========================================
+       16. COLLABORATION
+       ========================================== */
+
+    .collaboration-section {
+
+        background:
+
+            radial-gradient(
+                ellipse at center,
+                rgba(134,87,255,.17),
+                transparent 65%
+            );
+
+        text-align: center;
+
+    }
+
+    .collaboration-section .section-description {
+
+        margin: 0 auto 30px;
+
+    }
+
+    .collaboration-categories {
+
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 11px;
+
+        margin-bottom: 30px;
+
+    }
+
+    .collaboration-categories span {
+
+        padding: 8px 14px;
+
+        border: 1px solid var(--border);
+
+        border-radius: 30px;
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+    }
+
+    .contact-status {
+
+        color: var(--text-muted);
+
+        font-size: 11px;
+
+        margin-top: 17px;
+
+    }
+
+
+    /* ==========================================
+       17. FOOTER
+       ========================================== */
+
+    .footer {
+
+        background: #060913;
+
+        border-top: 1px solid var(--border);
+
+        padding: 65px 0 25px;
+
+    }
+
+    .footer-main {
+
+        display: grid;
+
+        grid-template-columns: 1.5fr 1fr 1fr;
+
+        gap: 50px;
+
+        margin-bottom: 50px;
+
+    }
+
+    .footer-brand p {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        max-width: 330px;
+
+        margin-top: 17px;
+
+        line-height: 1.9;
+
+    }
+
+    .footer-column h4 {
+
+        font-size: 12px;
+
+        margin-bottom: 20px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .footer-column a {
+
+        display: block;
+
+        color: var(--text-muted);
+
+        font-size: 11px;
+
+        margin: 11px 0;
+
+        transition: var(--transition);
+
+    }
+
+    .footer-column a:hover {
+        color: var(--cyan);
+    }
+
+    .footer-bottom {
+
+        padding-top: 22px;
+
+        border-top: 1px solid var(--border);
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+
+    }
+
+    .footer-bottom p {
+
+        color: var(--text-muted);
+
+        font-size: 10px;
+
+    }
+
+    .footer-disclaimer {
+
+        color: var(--text-muted);
+
+        font-size: 10px;
+
+        line-height: 1.8;
+
+        max-width: 650px;
+
+        margin-top: 18px;
+
+    }
+
+
+    /* ==========================================
+       18. RESPONSIVE DESIGN
+       ========================================== */
+
+    @media(max-width: 1050px) {
+
+        .nav-links {
+            gap: 17px;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+        }
+
+        .method-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+    }
+
+
+    @media(max-width: 850px) {
+
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+
+            position: fixed;
+
+            display: none;
+
+            top: 82px;
+
+            left: 0;
+            right: 0;
+
+            height: calc(100vh - 82px);
+
+            background: var(--background-secondary);
+
+            padding: 35px 6%;
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 24px;
+
+            overflow-y: auto;
+
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links a {
+            font-size: 16px;
+        }
+
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .domains-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .benchmark-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-main {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-brand {
+            grid-column: 1 / -1;
+        }
+
+    }
+
+
+    @media(max-width: 650px) {
+
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .topbar-inner {
+            justify-content: center;
+        }
+
+        .topbar-inner p:first-child {
+            display: none;
+        }
+
+        .hero {
+            min-height: auto;
+        }
+
+        .hero-content {
+            padding: 90px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(49px, 12vw, 68px);
+            letter-spacing: -2.8px;
+        }
+
+        .hero-description {
+            font-size: 14px;
+        }
+
+        .identity-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .mission-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .objectives-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .domains-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .method-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .principles-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .featured-card {
+            padding: 30px 23px;
+        }
+
+        .about-panel {
+            padding: 27px 20px;
+        }
+
+        .footer-main {
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-bottom {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+    }
+
+
+    @media(max-width: 420px) {
+
+        .objectives-grid,
+        .principles-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .method-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .button {
+            width: 100%;
+        }
+
+    }
+
+
+    /* ==========================================
+       19. REDUCED MOTION
+       ========================================== */
+
+    @media(prefers-reduced-motion: reduce) {
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+
+            animation-duration: .01ms !important;
+
+            transition-duration: .01ms !important;
+
+        }
+
+    }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
+
+<!-- ==========================================
+     TOP INFORMATION BAR
+     ========================================== -->
+
+<div class="topbar">
+
+    <div class="container topbar-inner">
+
+        <p>
+            INDEPENDENT RESEARCH & INNOVATION INITIATIVE
+        </p>
+
+        <p class="topbar-status">
+            RESEARCH • SCIENCE • INNOVATION
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MAIN NAVIGATION
+     ========================================== -->
+
+<header class="header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="brand"
+           aria-label="ARQISEN Homepage">
+
+            <div class="brand-mark">
+
+                <svg viewBox="0 0 40 40"
+                     fill="none"
+                     aria-hidden="true">
+
+                    <path
+                        d="M7 31 L19.5 7 L32 31"
+                        stroke="#A58AFF"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M12 23 H27"
+                        stroke="#56D9E9"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                    />
+
+                    <circle
+                        cx="31"
+                        cy="9"
+                        r="3"
+                        fill="#56D9E9"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div>
+
+                <div class="brand-name">
+                    ARQISEN<span>.</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    RESEARCH & INNOVATION
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navLinks"
+        >
+            ☰
+        </button>
+
+
+        <nav aria-label="Main navigation">
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#mission">Our Purpose</a></li>
+
+                <li><a href="#domains">Research</a></li>
+
+                <li><a href="#methodology">Methodology</a></li>
+
+                <li><a href="#programmes">Programmes</a></li>
+
+                <li>
+                    <a href="#collaborate" class="nav-cta">
+                        Collaborate
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main id="main-content">
+
+
+<!-- ==========================================
+     HERO SECTION
+     ========================================== -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+
+                <span class="hero-tag-dot"></span>
+
+                APPLIED RESEARCH & INNOVATION
+
+            </div>
+
+
+            <h1>
+
+                Question.<br>
+
+                Investigate.<br>
+
+                <span class="gradient-text">
+                    Transform.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                ARQISEN is an independent research and
+                innovation initiative dedicated to
+                understanding real-world challenges,
+                exploring scientific possibilities and
+                developing practical solutions through
+                research, evidence and responsible technology.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#about"
+                   class="button button-primary">
+
+                    Explore ARQISEN
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+
+                <a href="#domains"
+                   class="button button-outline">
+
+                    Explore Research
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-bottom">
+
+                <span class="hero-bottom-item">
+                    Evidence First
+                </span>
+
+                <span class="hero-bottom-separator"></span>
+
+                <span class="hero-bottom-item">
+                    Research Driven
+                </span>
+
+                <span class="hero-bottom-separator"></span>
+
+                <span class="hero-bottom-item">
+                    Impact Focused
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ORGANISATIONAL IDENTITY STRIP
+     ========================================== -->
+
+<div class="identity-strip">
+
+    <div class="container identity-grid">
+
+
+        <div class="identity-item">
+
+            <div class="identity-symbol">
+                ◈
+            </div>
+
+            <div>
+
+                <h4>Applied Research</h4>
+
+                <p>
+                    Investigation grounded in evidence
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="identity-item">
+
+            <div class="identity-symbol">
+                ✧
+            </div>
+
+            <div>
+
+                <h4>Scientific Innovation</h4>
+
+                <p>
+                    Responsible exploration and development
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="identity-item">
+
+            <div class="identity-symbol">
+                ◎
+            </div>
+
+            <div>
+
+                <h4>Societal Relevance</h4>
+
+                <p>
+                    Practical solutions to real challenges
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     ABOUT ARQISEN
+     ========================================== -->
+
+<section class="section-padding" id="about">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+
+            <div class="about-copy">
+
+                <div class="section-label">
+                    01 / ABOUT ARQISEN
+                </div>
+
+
+                <h2 class="section-title">
+
+                    Understanding challenges.
+                    Advancing possibilities.
+
+                </h2>
+
+
+                <p>
+
+                    ARQISEN is an independent research
+                    and innovation initiative focused
+                    on identifying, investigating and
+                    addressing challenges that affect
+                    individuals, communities and essential
+                    systems.
+
+                </p>
+
+
+                <p>
+
+                    Our approach begins with understanding
+                    a problem at its roots. We study
+                    existing projects, research publications,
+                    technologies and international models
+                    before exploring new approaches.
+
+                </p>
+
+
+                <p>
+
+                    We aim to bring together applied
+                    research, scientific thinking,
+                    interdisciplinary knowledge and
+                    responsible innovation to develop
+                    solutions that are relevant, practical
+                    and measurable.
+
+                </p>
+
+
+                <p>
+
+                    We believe that meaningful progress
+                    requires more than ideas. It requires
+                    investigation, validation, collaboration
+                    and continuous improvement.
+
+                </p>
+
+
+            </div>
+
+
+            <div class="about-panel">
+
+                <div class="section-label">
+                    OUR IDENTITY
+                </div>
+
+
+                <h3>ARQISEN</h3>
+
+
+                <div class="about-panel-subtitle">
+
+                    THE MEANING BEHIND OUR NAME
+
+                </div>
+
+
+                <div class="acronym-list">
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">A</span>
+
+                        <p><strong>Applied</strong> Research</p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">R</span>
+
+                        <p><strong>Research</strong> & Quality</p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">Q</span>
+
+                        <p><strong>Quality</strong></p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">I</span>
+
+                        <p><strong>Innovation</strong></p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">S</span>
+
+                        <p><strong>Science</strong></p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">E</span>
+
+                        <p><strong>Evidence</strong></p>
+
+                    </div>
+
+
+                    <div class="acronym-row">
+
+                        <span class="acronym-letter">N</span>
+
+                        <p><strong>Novelty</strong></p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     MISSION AND VISION
+     ========================================== -->
+
+<section class="mission-section section-padding"
+         id="mission">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                02 / OUR PURPOSE
+            </div>
+
+            <h2 class="section-title">
+                A purpose beyond innovation.
+            </h2>
+
+            <p class="section-description">
+
+                Our mission and vision define the
+                direction of our research, initiatives
+                and long-term development.
+
+            </p>
+
+        </div>
+
+
+        <div class="mission-grid">
+
+
+            <div class="mission-card">
+
+                <span class="card-index">
+                    01 / MISSION
+                </span>
+
+                <h3>Why We Exist</h3>
+
+                <p>
+
+                    To investigate meaningful real-world
+                    challenges through systematic research,
+                    scientific thinking and responsible
+                    innovation, and to develop practical
+                    solutions supported by evidence.
+
+                </p>
+
+            </div>
+
+
+            <div class="mission-card">
+
+                <span class="card-index">
+                    02 / VISION
+                </span>
+
+                <h3>Where We Aspire</h3>
+
+                <p>
+
+                    To contribute to a future in which
+                    research, knowledge and technology
+                    help address complex challenges and
+                    improve essential systems, services
+                    and opportunities for society.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     STRATEGIC OBJECTIVES
+     ========================================== -->
+
+<section class="section-padding">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                03 / STRATEGIC OBJECTIVES
+            </div>
+
+            <h2 class="section-title">
+                What we aim to accomplish.
+            </h2>
+
+            <p class="section-description">
+
+                Our objectives translate our mission
+                into a structured programme of research,
+                development and responsible innovation.
+
+            </p>
+
+        </div>
+
+
+        <div class="objectives-grid">
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">01</span>
+
+                <h3>Identify Challenges</h3>
+
+                <p>
+                    Recognise meaningful problems
+                    affecting people, institutions
+                    and essential systems.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">02</span>
+
+                <h3>Advance Research</h3>
+
+                <p>
+                    Develop systematic investigations
+                    based on credible evidence,
+                    sound methodology and analysis.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">03</span>
+
+                <h3>Study Existing Models</h3>
+
+                <p>
+                    Examine Indian and international
+                    initiatives to identify strengths,
+                    limitations and knowledge gaps.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">04</span>
+
+                <h3>Develop Innovation</h3>
+
+                <p>
+                    Explore practical approaches,
+                    technologies and solutions
+                    based on validated needs.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">05</span>
+
+                <h3>Promote Collaboration</h3>
+
+                <p>
+                    Encourage knowledge exchange
+                    with academic institutions,
+                    researchers and organisations.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card">
+
+                <span class="objective-number">06</span>
+
+                <h3>Measure Impact</h3>
+
+                <p>
+                    Evaluate outcomes, limitations,
+                    accessibility and potential
+                    for sustainable implementation.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     RESEARCH DIVISIONS
+     ========================================== -->
+
+<section class="domains-section section-padding"
+         id="domains">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                04 / RESEARCH DOMAINS
+            </div>
+
+            <h2 class="section-title">
+                Exploring multiple dimensions.
+            </h2>
+
+            <p class="section-description">
+
+                ARQISEN follows a multidisciplinary
+                approach. Our research domains
+                are designed to evolve as new
+                challenges and opportunities emerge.
+
+            </p>
+
+        </div>
+
+
+        <div class="domains-grid">
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">✚</div>
+
+                <h3>Healthcare Research</h3>
+
+                <p>
+
+                    Investigating healthcare systems,
+                    patient accessibility, hospital
+                    operations, health technology
+                    and service improvement.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 01
+                </span>
+
+            </article>
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">▤</div>
+
+                <h3>Education Research</h3>
+
+                <p>
+
+                    Exploring learning accessibility,
+                    educational resources, teaching
+                    effectiveness, assessment systems
+                    and learning innovation.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 02
+                </span>
+
+            </article>
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">⌂</div>
+
+                <h3>Infrastructure Research</h3>
+
+                <p>
+
+                    Studying urban systems, roads,
+                    transportation, drainage,
+                    sanitation and sustainable
+                    infrastructure development.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 03
+                </span>
+
+            </article>
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">◈</div>
+
+                <h3>Science & Technology</h3>
+
+                <p>
+
+                    Exploring scientific research,
+                    emerging technologies, engineering,
+                    applied science and technological
+                    innovation.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 04
+                </span>
+
+            </article>
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">◎</div>
+
+                <h3>Public Systems</h3>
+
+                <p>
+
+                    Investigating public service
+                    accessibility, administrative
+                    processes, institutional efficiency
+                    and citizen experience.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 05
+                </span>
+
+            </article>
+
+
+            <article class="domain-card">
+
+                <div class="domain-icon">✧</div>
+
+                <h3>Social Innovation</h3>
+
+                <p>
+
+                    Exploring human-centred solutions,
+                    community challenges, accessibility,
+                    inclusion and measurable social
+                    impact.
+
+                </p>
+
+                <span class="domain-number">
+                    DOMAIN / 06
+                </span>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     RESEARCH METHODOLOGY
+     ========================================== -->
+
+<section class="section-padding"
+         id="methodology">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                05 / OUR METHODOLOGY
+            </div>
+
+            <h2 class="section-title">
+                From questions to meaningful solutions.
+            </h2>
+
+            <p class="section-description">
+
+                We follow a structured research and
+                development process designed to
+                minimise assumptions and prioritise
+                evidence at every stage.
+
+            </p>
+
+        </div>
+
+
+        <div class="method-grid">
+
+
+            <div class="method-card">
+
+                <span>STAGE 01</span>
+
+                <h4>Problem Identification</h4>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <span>STAGE 02</span>
+
+                <h4>Literature & Global Benchmarking</h4>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <span>STAGE 03</span>
+
+                <h4>Evidence Collection & Validation</h4>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <span>STAGE 04</span>
+
+                <h4>Analysis & Solution Design</h4>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <span>STAGE 05</span>
+
+                <h4>Development & Pilot Testing</h4>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <span>STAGE 06</span>
+
+                <h4>Evaluation & Improvement</h4>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="benchmark-note" style="margin-top:30px">
+
+            <p>
+
+                Research involving human participants,
+                sensitive information or institutional
+                settings will be undertaken only after
+                applicable ethical and institutional
+                requirements have been addressed.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     GLOBAL BENCHMARKING
+     ========================================== -->
+
+<section class="benchmark-section section-padding">
+
+    <div class="container">
+
+        <div class="benchmark-grid">
+
+
+            <div class="benchmark-copy">
+
+                <div class="section-label">
+                    06 / GLOBAL PERSPECTIVE
+                </div>
+
+
+                <h2 class="section-title">
+                    Learn from existing knowledge.
+                    Build on what works.
+                </h2>
+
+
+                <p>
+
+                    Innovation should not happen in
+                    isolation. We believe in studying
+                    existing Indian and international
+                    projects before developing a new
+                    approach.
+
+                </p>
+
+
+                <p>
+
+                    Our benchmarking approach examines
+                    existing methodologies, technologies,
+                    implementation strategies, costs,
+                    outcomes and limitations.
+
+                </p>
+
+
+                <p>
+
+                    The objective is not to copy foreign
+                    models, but to identify useful
+                    practices and evaluate how they
+                    can be adapted to local conditions.
+
+                </p>
+
+
+                <a href="#programmes"
+                   class="button button-primary">
+
+                    Explore Our Research
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="benchmark-panel">
+
+
+                <div class="section-label">
+                    OUR BENCHMARKING FRAMEWORK
+                </div>
+
+
+                <div class="benchmark-item">
+
+                    <h4>Indian Initiatives</h4>
+
+                    <p>
+                        Government programmes, research
+                        institutions, startups and NGOs.
+                    </p>
+
+                </div>
+
+
+                <div class="benchmark-item">
+
+                    <h4>International Models</h4>
+
+                    <p>
+                        Relevant systems, successful
+                        programmes and global practices.
+                    </p>
+
+                </div>
+
+
+                <div class="benchmark-item">
+
+                    <h4>Academic Research</h4>
+
+                    <p>
+                        Scientific literature, research
+                        findings and emerging evidence.
+                    </p>
+
+                </div>
+
+
+                <div class="benchmark-item">
+
+                    <h4>Comparative Evaluation</h4>
+
+                    <p>
+                        Cost, feasibility, limitations,
+                        outcomes and implementation gaps.
+                    </p>
+
+                </div>
+
+
+                <div class="benchmark-item">
+
+                    <h4>Local Adaptation</h4>
+
+                    <p>
+                        Appropriate solutions for local
+                        socioeconomic and institutional
+                        conditions.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     CURRENT RESEARCH PROGRAMME
+     ========================================== -->
+
+<section class="section-padding"
+         id="programmes">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                07 / CURRENT RESEARCH
+            </div>
+
+            <h2 class="section-title">
+                Initiatives in development.
+            </h2>
+
+            <p class="section-description">
+
+                Our research programmes begin with
+                problem identification, followed
+                by investigation, validation and
+                feasibility assessment.
+
+            </p>
+
+        </div>
+
+
+        <div class="featured-card">
+
+            <div class="featured-content">
+
+
+                <span class="featured-badge">
+                    DESK RESEARCH & PROTOCOL PREPARATION
+                </span>
+
+
+                <div class="featured-code">
+                    ARQISEN-HRP-001
+                </div>
+
+
+                <h3>
+
+                    Improving Patient Flow and
+                    Reducing Unnecessary Waiting
+                    in Government Hospitals
+
+                </h3>
+
+
+                <p>
+
+                    An exploratory healthcare systems
+                    research initiative examining
+                    outpatient department processes,
+                    patient navigation, administrative
+                    bottlenecks and opportunities
+                    for operational improvement.
+
+                </p>
+
+
+                <a href="#methodology"
+                   class="button button-primary">
+
+                    View Research Methodology
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     CORE PRINCIPLES
+     ========================================== -->
+
+<section class="section-padding"
+         style="background:var(--background-secondary)">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                08 / CORE PRINCIPLES
+            </div>
+
+            <h2 class="section-title">
+                What guides our work.
+            </h2>
+
+            <p class="section-description">
+
+                Our work is guided by principles
+                that promote integrity, quality,
+                responsible research and meaningful
+                outcomes.
+
+            </p>
+
+        </div>
+
+
+        <div class="principles-grid">
+
+
+            <div class="principle-card">
+
+                <h4>Evidence Before Assumptions</h4>
+
+                <p>
+                    Decisions should be supported
+                    by credible information,
+                    investigation and analysis.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Research Before Development</h4>
+
+                <p>
+                    Understand the problem and
+                    existing solutions before
+                    designing something new.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Ethics Before Experimentation</h4>
+
+                <p>
+                    Respect safety, privacy,
+                    accountability and applicable
+                    ethical standards.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Quality Before Quantity</h4>
+
+                <p>
+                    Prioritise reliable methods
+                    and meaningful outcomes
+                    over unnecessary expansion.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Collaboration Over Isolation</h4>
+
+                <p>
+                    Encourage interdisciplinary
+                    knowledge and appropriate
+                    institutional collaboration.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Accessibility & Inclusion</h4>
+
+                <p>
+                    Consider affordability,
+                    usability and accessibility
+                    in proposed solutions.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Continuous Improvement</h4>
+
+                <p>
+                    Evaluate findings, recognise
+                    limitations and improve
+                    through learning.
+                </p>
+
+            </div>
+
+
+            <div class="principle-card">
+
+                <h4>Impact Over Publicity</h4>
+
+                <p>
+                    Measure real outcomes
+                    rather than prioritising
+                    recognition or appearances.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     COLLABORATION
+     ========================================== -->
+
+<section class="collaboration-section section-padding"
+         id="collaborate">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            09 / COLLABORATION
+        </div>
+
+
+        <h2 class="section-title">
+
+            Progress through shared knowledge
+            and collaboration.
+
+        </h2>
+
+
+        <p class="section-description">
+
+            ARQISEN welcomes meaningful opportunities
+            for academic guidance, research
+            collaboration and knowledge exchange
+            with individuals and organisations
+            working towards practical solutions.
+
+        </p>
+
+
+        <div class="collaboration-categories">
+
+            <span>Academic Institutions</span>
+
+            <span>Research Organisations</span>
+
+            <span>Healthcare Institutions</span>
+
+            <span>NGOs</span>
+
+            <span>Scientific Communities</span>
+
+            <span>Technology Innovators</span>
+
+        </div>
+
+
+        <!-- Replace the placeholder with the
+             verified official email address. -->
+
+        <!--
+        <a href="mailto:OFFICIAL_EMAIL"
+           class="button button-primary">
+            Contact ARQISEN →
+        </a>
+        -->
+
+
+        <p class="contact-status">
+
+            Official communication channel
+            will be published after activation.
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- ==========================================
+     FOOTER
+     ========================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+
+        <div class="footer-main">
+
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand">
+
+                    <div class="brand-mark">
+
+                        <svg viewBox="0 0 40 40"
+                             fill="none"
+                             aria-hidden="true">
+
+                            <path
+                                d="M7 31 L19.5 7 L32 31"
+                                stroke="#A58AFF"
+                                stroke-width="3.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                            <path
+                                d="M12 23 H27"
+                                stroke="#56D9E9"
+                                stroke-width="2.4"
+                                stroke-linecap="round"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="brand-name">
+                            ARQISEN<span>.</span>
+                        </div>
+
+                        <div class="brand-subtitle">
+                            RESEARCH & INNOVATION
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+
+                    Applied Research, Quality,
+                    Innovation, Science, Evidence
+                    & Novelty.
+
+                    <br><br>
+
+                    An independent initiative
+                    advancing research, knowledge
+                    and responsible innovation.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="#about">About ARQISEN</a>
+
+                <a href="#mission">Mission & Vision</a>
+
+                <a href="#domains">Research Domains</a>
+
+                <a href="#methodology">Methodology</a>
+
+                <a href="#programmes">Research Programmes</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>ORGANISATION</h4>
+
+                <a href="#domains">Research Areas</a>
+
+                <a href="#programmes">Current Initiatives</a>
+
+                <a href="#collaborate">Collaboration</a>
+
+                <a href="#home">Back to Top ↑</a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="copyrightYear"></span>
+                ARQISEN. All rights reserved.
+            </p>
+
+            <p>
+                Research. Discover. Innovate. Transform.
+            </p>
+
+        </div>
+
+
+        <p class="footer-disclaimer">
+
+            ARQISEN is an independent research
+            and innovation initiative. It does
+            not represent a government department,
+            university, hospital or officially
+            registered research institution unless
+            such status is separately established.
+            Research programmes and proposed
+            initiatives are subject to applicable
+            institutional, legal and ethical
+            requirements.
+
+        </p>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT
+     ========================================== -->
+
+<script>
+
+
+/* ==========================================
+   01. MOBILE NAVIGATION
+   ========================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen =
+        navLinks.classList.toggle("active");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen
+            ? "Close navigation"
+            : "Open navigation"
+    );
+
+    menuToggle.textContent =
+        isOpen ? "×" : "☰";
+
+    document.body.classList.toggle(
+        "menu-open",
+        isOpen
+    );
+
+});
+
+
+/* ==========================================
+   02. CLOSE MENU AFTER NAVIGATION
+   ========================================== */
+
+document.querySelectorAll(
+    "#navLinks a"
+).forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation"
+        );
+
+        menuToggle.textContent = "☰";
+
+        document.body.classList.remove(
+            "menu-open"
+        );
+
+    });
+
+});
+
+
+/* ==========================================
+   03. COPYRIGHT YEAR
+   ========================================== */
+
+document.getElementById(
+    "copyrightYear"
+).textContent = new Date().getFullYear();
+
+
+/* ==========================================
+   04. RESET MOBILE MENU ON DESKTOP RESIZE
+   ========================================== */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 850) {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.textContent = "☰";
+
+        document.body.classList.remove(
+            "menu-open"
+        );
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>
+```
