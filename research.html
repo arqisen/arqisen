@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Research & Innovation | ARQISEN</title>
+
+<meta name="description"
+content="Explore ARQISEN's research domains, programmes, methodologies, global benchmarking framework and research initiatives.">
+
+<meta name="theme-color" content="#080b16">
+
+<style>
+
+:root {
+    --bg: #080b16;
+    --bg2: #0c1120;
+    --card: #11182a;
+    --card2: #151e33;
+    --purple: #8657ff;
+    --purple-light: #a58aff;
+    --cyan: #56d9e9;
+    --white: #f5f6fb;
+    --muted: #a7b0c4;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,22,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--purple-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.nav-cta {
+    background: var(--purple);
+    padding: 11px 18px;
+    border-radius: 7px;
+    color: white !important;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 20px;
+}
+
+/* GENERAL */
+
+section {
+    padding: 90px 0;
+}
+
+.label {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-size: clamp(30px, 5vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.description {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.section-heading {
+    margin-bottom: 42px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 100px 0;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.19), transparent 40%),
+    radial-gradient(circle at 10% 90%,
+    rgba(86,217,233,.07), transparent 35%);
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #a58aff,
+        #56d9e9
+    );
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.tag {
+    background: rgba(134,87,255,.12);
+    color: #c5b3ff;
+    border: 1px solid rgba(134,87,255,.25);
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 11px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 27px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(134,87,255,.15);
+    border-radius: 11px;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.card-id {
+    display: block;
+    margin-top: 20px;
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* BACKGROUND SECTIONS */
+
+.alternate {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* METHODOLOGY */
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.method-card {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.method-card span {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.method-card h3 {
+    font-size: 16px;
+    margin: 13px 0;
+}
+
+.method-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FEATURED PROGRAMME */
+
+.programme {
+    background: linear-gradient(
+        125deg,
+        #151e35,
+        #11182a
+    );
+    border: 1px solid rgba(165,138,255,.3);
+    padding: 38px;
+    border-radius: 16px;
+}
+
+.programme-status {
+    display: inline-block;
+    background: rgba(86,217,233,.1);
+    color: var(--cyan);
+    border-radius: 20px;
+    font-size: 10px;
+    padding: 7px 13px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.programme-code {
+    color: var(--purple-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.programme h3 {
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.4;
+    margin-bottom: 17px;
+}
+
+.programme > p {
+    color: var(--muted);
+    max-width: 800px;
+    font-size: 14px;
+}
+
+.programme-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail {
+    padding: 18px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.detail h4 {
+    color: var(--cyan);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.detail p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* BENCHMARKING */
+
+.benchmark-list {
+    display: grid;
+    gap: 14px;
+}
+
+.benchmark-item {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.benchmark-item h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.benchmark-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PRINCIPLES */
+
+.principle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.principle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 10px;
+}
+
+.principle h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.principle p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* PROGRESS */
+
+.progress-list {
+    display: grid;
+    gap: 15px;
+}
+
+.progress-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.progress-number {
+    color: var(--purple-light);
+    font-weight: bold;
+}
+
+.progress-item h3 {
+    font-size: 14px;
+}
+
+.progress-item p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status {
+    color: var(--cyan);
+    background: rgba(86,217,233,.08);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    padding: 55px 30px;
+    border: 1px solid var(--border);
+    background:
+    radial-gradient(circle at center,
+    rgba(134,87,255,.15), transparent 70%),
+    var(--card);
+    border-radius: 17px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.cta p {
+    max-width: 650px;
+    color: var(--muted);
+    margin: auto;
+    font-size: 14px;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 23px;
+    background: var(--purple);
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 0;
+    background: #060913;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.footer-logo span {
+    color: var(--purple-light);
+}
+
+.footer-content p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--bg2);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .principle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:600px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .grid,
+    .method-grid,
+    .principle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .programme {
+        padding: 25px;
+    }
+
+    .programme-details {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-item {
+        grid-template-columns: 40px 1fr;
+    }
+
+    .progress-item .status {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="container navbar">
+
+<a href="index.html" class="logo">
+ARQISEN<span>.</span>
+</a>
+
+<button
+class="menu-toggle"
+id="menuToggle"
+aria-label="Toggle navigation"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+
+<ul class="nav-links" id="navLinks">
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="research.html" class="active">Research</a>
+</li>
+
+<li>
+<a href="#domains">Domains</a>
+</li>
+
+<li>
+<a href="#methodology">Methodology</a>
+</li>
+
+<li>
+<a href="#programmes">Programmes</a>
+</li>
+
+<li>
+<a href="#collaboration" class="nav-cta">
+Collaborate
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="label">
+ARQISEN / RESEARCH & INNOVATION
+</div>
+
+<h1>
+Research Beyond<br>
+<span>Boundaries.</span>
+</h1>
+
+<p>
+
+ARQISEN approaches research as a systematic
+process of questioning, investigation, analysis
+and innovation. Our objective is to understand
+complex challenges, evaluate existing knowledge
+and explore practical solutions through
+evidence-based approaches.
+
+</p>
+
+<div class="hero-tags">
+
+<span class="tag">Applied Research</span>
+
+<span class="tag">Scientific Investigation</span>
+
+<span class="tag">Global Benchmarking</span>
+
+<span class="tag">Responsible Innovation</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OVERVIEW -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">01 / RESEARCH OVERVIEW</div>
+
+<h2 class="title">
+Understanding before developing.
+</h2>
+
+<p class="description">
+
+Research at ARQISEN begins with identifying
+a meaningful problem. We examine its causes,
+study existing solutions, evaluate scientific
+evidence and investigate whether a better
+approach is feasible.
+
+Our research programmes aim to connect
+investigation with practical application.
+
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">⌕</div>
+
+<h3>Problem Identification</h3>
+
+<p>
+Identify challenges through observation,
+credible information, existing literature
+and stakeholder perspectives.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">◈</div>
+
+<h3>Evidence & Analysis</h3>
+
+<p>
+Evaluate published research, available data,
+methods and findings before forming conclusions.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">✧</div>
+
+<h3>Applied Innovation</h3>
+
+<p>
+Explore practical improvements and solutions
+that address validated needs.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH DOMAINS -->
+
+<section class="alternate" id="domains">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">02 / RESEARCH DOMAINS</div>
+
+<h2 class="title">
+Our areas of investigation.
+</h2>
+
+<p class="description">
+Six multidisciplinary research domains provide
+the foundation for ARQISEN's research activities.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">✚</div>
+
+<h3>Healthcare Research</h3>
+
+<p>
+Healthcare accessibility, patient flow,
+hospital operations, health systems,
+medical technology and service efficiency.
+</p>
+
+<span class="card-id">DOMAIN / HR</span>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">▤</div>
+
+<h3>Education Research</h3>
+
+<p>
+Learning systems, teaching resources,
+educational accessibility, institutional
+challenges and academic innovation.
+</p>
+
+<span class="card-id">DOMAIN / ER</span>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">⌂</div>
+
+<h3>Infrastructure Research</h3>
+
+<p>
+Roads, transportation, sanitation,
+drainage, urban development and
+sustainable infrastructure.
+</p>
+
+<span class="card-id">DOMAIN / IR</span>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">◈</div>
+
+<h3>Science & Technology</h3>
+
+<p>
+Scientific exploration, applied science,
+engineering, emerging technologies
+and technological innovation.
+</p>
+
+<span class="card-id">DOMAIN / ST</span>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">◎</div>
+
+<h3>Public Systems Research</h3>
+
+<p>
+Public service accessibility,
+administrative efficiency, institutional
+processes and citizen experience.
+</p>
+
+<span class="card-id">DOMAIN / PS</span>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">✧</div>
+
+<h3>Social Innovation</h3>
+
+<p>
+Community challenges, inclusion,
+affordability, human-centred solutions
+and sustainable social impact.
+</p>
+
+<span class="card-id">DOMAIN / SI</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FEATURED PROGRAMME -->
+
+<section id="programmes">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">03 / RESEARCH PROGRAMMES</div>
+
+<h2 class="title">
+Current research initiative.
+</h2>
+
+<p class="description">
+
+The following programme represents ARQISEN's
+initial healthcare research direction.
+
+</p>
+
+</div>
+
+<div class="programme">
+
+<span class="programme-status">
+DESK RESEARCH & PROTOCOL PREPARATION
+</span>
+
+<div class="programme-code">
+ARQISEN-HRP-001
+</div>
+
+<h3>
+Improving Patient Flow and Reducing Unnecessary
+Waiting in Government Hospitals
+</h3>
+
+<p>
+
+An exploratory healthcare systems research
+initiative investigating outpatient processes,
+patient navigation, administrative bottlenecks
+and opportunities for operational improvement.
+
+The programme will examine existing Indian
+and international models before developing
+any proposed solution.
+
+</p>
+
+<div class="programme-details">
+
+<div class="detail">
+
+<h4>Research Area</h4>
+
+<p>
+Healthcare Systems & Hospital Operations
+</p>
+
+</div>
+
+<div class="detail">
+
+<h4>Geographical Focus</h4>
+
+<p>
+India
+</p>
+
+</div>
+
+<div class="detail">
+
+<h4>Current Stage</h4>
+
+<p>
+Desk Research & Protocol Preparation
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- METHODOLOGY -->
+
+<section class="alternate" id="methodology">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">04 / RESEARCH METHODOLOGY</div>
+
+<h2 class="title">
+A structured approach to discovery.
+</h2>
+
+<p class="description">
+
+Every research programme will follow
+an appropriate methodology based on its
+subject, objectives and requirements.
+
+</p>
+
+</div>
+
+<div class="method-grid">
+
+<div class="method-card">
+
+<span>STAGE 01</span>
+
+<h3>Problem Identification</h3>
+
+<p>
+Define the problem and establish
+the research questions.
+</p>
+
+</div>
+
+<div class="method-card">
+
+<span>STAGE 02</span>
+
+<h3>Literature Review</h3>
+
+<p>
+Study existing research and
+relevant scientific evidence.
+</p>
+
+</div>
+
+<div class="method-card">
+
+<span>STAGE 03</span>
+
+<h3>Global Benchmarking</h3>
+
+<p>
+Compare Indian and international
+initiatives and approaches.
+</p>
+
+</div>
+
+<div class="method-card">
+
+<span>STAGE 04</span>
+
+<h3>Validation</h3>
+
+<p>
+Examine available evidence and
+validate the research problem.
+</p>
+
+</div>
+
+<div class="method-card">
+
+<span>STAGE 05</span>
+
+<h3>Solution Development</h3>
+
+<p>
+Explore suitable methods,
+interventions and prototypes.
+</p>
+
+</div>
+
+<div class="method-card">
+
+<span>STAGE 06</span>
+
+<h3>Evaluation</h3>
+
+<p>
+Assess outcomes, limitations
+and improvement opportunities.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GLOBAL BENCHMARKING -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">05 / GLOBAL BENCHMARKING</div>
+
+<h2 class="title">
+Research should build on existing knowledge.
+</h2>
+
+<p class="description">
+
+ARQISEN will examine relevant Indian and
+international initiatives before proposing
+new solutions.
+
+</p>
+
+</div>
+
+<div class="benchmark-list">
+
+<div class="benchmark-item">
+
+<h3>Indian Research & Initiatives</h3>
+
+<p>
+Government programmes, national research projects,
+universities, startups and nonprofit initiatives.
+</p>
+
+</div>
+
+<div class="benchmark-item">
+
+<h3>International Models</h3>
+
+<p>
+Relevant programmes and systems from different
+countries, evaluated for their results and suitability.
+</p>
+
+</div>
+
+<div class="benchmark-item">
+
+<h3>Academic Publications</h3>
+
+<p>
+Peer-reviewed research, systematic reviews,
+clinical and operational studies where relevant.
+</p>
+
+</div>
+
+<div class="benchmark-item">
+
+<h3>Comparative Evaluation</h3>
+
+<p>
+Objectives, operational models, resources, outcomes,
+limitations, scalability and implementation barriers.
+</p>
+
+</div>
+
+<div class="benchmark-item">
+
+<h3>Contextual Adaptation</h3>
+
+<p>
+Evaluate whether proven practices can be adapted
+to Indian economic, social and institutional conditions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH QUALITY -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">06 / RESEARCH STANDARDS</div>
+
+<h2 class="title">
+Quality, integrity and responsibility.
+</h2>
+
+<p class="description">
+
+Research quality depends on transparent
+methodology, credible evidence and responsible
+handling of information.
+
+</p>
+
+</div>
+
+<div class="principle-grid">
+
+<div class="card">
+
+<h3>Evidence Integrity</h3>
+
+<p>
+Distinguish verified findings, assumptions,
+hypotheses and proposed solutions.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Ethical Responsibility</h3>
+
+<p>
+Respect applicable ethics requirements,
+participant rights and institutional permissions.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Privacy Protection</h3>
+
+<p>
+Minimise personal information collection
+and safeguard confidential information.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Research Transparency</h3>
+
+<p>
+Document sources, methods, limitations
+and relevant uncertainties.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH PROGRESSION -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">07 / RESEARCH LIFECYCLE</div>
+
+<h2 class="title">
+From an idea to an evaluated outcome.
+</h2>
+
+<p class="description">
+Research progression will be documented
+through identifiable stages and deliverables.
+</p>
+
+</div>
+
+<div class="progress-list">
+
+<div class="progress-item">
+
+<div class="progress-number">01</div>
+
+<div>
+<h3>Research Preparation</h3>
+<p>Objectives, scope and research questions.</p>
+</div>
+
+<span class="status">Planning</span>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-number">02</div>
+
+<div>
+<h3>Literature & Benchmarking</h3>
+<p>Existing projects, literature and evidence.</p>
+</div>
+
+<span class="status">Programme-dependent</span>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-number">03</div>
+
+<div>
+<h3>Problem Validation</h3>
+<p>Research methodology and approved investigation.</p>
+</div>
+
+<span class="status">Pending</span>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-number">04</div>
+
+<div>
+<h3>Solution Development</h3>
+<p>Feasibility, design and prototypes.</p>
+</div>
+
+<span class="status">Pending</span>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-number">05</div>
+
+<div>
+<h3>Testing & Evaluation</h3>
+<p>Appropriate testing and impact assessment.</p>
+</div>
+
+<span class="status">Pending</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COLLABORATION -->
+
+<section class="alternate" id="collaboration">
+
+<div class="container">
+
+<div class="cta">
+
+<div class="label">08 / COLLABORATION</div>
+
+<h2>Research through collaboration.</h2>
+
+<p>
+
+ARQISEN welcomes appropriate academic guidance,
+institutional engagement, research collaboration
+and knowledge exchange with researchers,
+professionals and organisations.
+
+</p>
+
+<p style="margin-top:15px">
+
+Our collaboration priorities include academic
+institutions, research organisations, hospitals,
+NGOs and scientific communities.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH DISCLAIMER -->
+
+<section style="padding:35px 0">
+
+<div class="container">
+
+<div class="label">RESEARCH NOTICE</div>
+
+<p style="color:var(--muted);font-size:11px;line-height:1.9">
+
+Research programme descriptions reflect proposed
+research activities and their current documented
+status. Publication of a programme does not imply
+institutional partnership, ethics approval,
+government recognition or completed field research.
+Applicable approvals and requirements will be
+addressed before regulated research activities
+begin.
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-content">
+
+<div class="logo">
+ARQISEN<span style="color:var(--purple-light)">.</span>
+</div>
+
+<p>
+Research. Discover. Innovate. Transform.
+</p>
+
+<p>
+© <span id="year"></span> ARQISEN.
+</p>
+
+</div>
+
+<div style="margin-top:20px;color:var(--muted);font-size:10px">
+
+Applied Research, Quality, Innovation,
+Science, Evidence & Novelty.
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navLinks =
+document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    const open =
+    navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+    open ? "×" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+document.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
