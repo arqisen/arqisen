@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Publications & Documentation | ARQISEN</title>
+
+<meta name="description"
+content="Explore ARQISEN research documentation, publications, technical reports, literature reviews, white papers and research resources.">
+
+<meta name="theme-color" content="#080b16">
+
+<meta name="author" content="ARQISEN">
+
+<style>
+
+:root {
+    --bg: #080b16;
+    --bg2: #0c1120;
+    --card: #11182a;
+    --surface: #151e33;
+
+    --purple: #8657ff;
+    --purple-light: #a58aff;
+    --cyan: #56d9e9;
+
+    --white: #f5f6fb;
+    --muted: #a7b0c4;
+    --border: rgba(255,255,255,.09);
+
+    --green: #85d9ad;
+    --yellow: #e6c779;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,22,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--purple-light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 100px 0;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.20), transparent 42%),
+    radial-gradient(circle at 10% 90%,
+    rgba(86,217,233,.07), transparent 35%);
+}
+
+.label {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,70px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #a58aff,
+        #56d9e9
+    );
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.tag {
+    padding: 7px 13px;
+    border: 1px solid rgba(134,87,255,.25);
+    border-radius: 30px;
+    color: #c5b3ff;
+    background: rgba(134,87,255,.1);
+    font-size: 11px;
+}
+
+/* GENERAL */
+
+section {
+    padding: 80px 0;
+}
+
+.alternate {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-title {
+    font-size: clamp(27px,4vw,40px);
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* DOCUMENT CATEGORY GRID */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.category-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    transition: .3s;
+}
+
+.category-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+}
+
+.category-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(134,87,255,.14);
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.category-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* LIBRARY */
+
+.library-toolbar {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.control {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.control:focus {
+    border-color: var(--purple);
+}
+
+.control option {
+    background: var(--card);
+}
+
+.clear-btn {
+    background: var(--purple);
+    border: none;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.results-info {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.document-card {
+    padding: 27px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.document-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.document-type {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.document-status {
+    padding: 5px 10px;
+    background: rgba(230,199,121,.1);
+    color: var(--yellow);
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.document-card h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.document-id {
+    color: var(--purple-light);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.document-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.document-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.document-action {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.document-action:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    padding: 55px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* PUBLICATION STATUS */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.status-card {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.status-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.status-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* DOCUMENT LIFECYCLE */
+
+.lifecycle-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.lifecycle-card {
+    padding: 23px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.lifecycle-card span {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.lifecycle-card h3 {
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.lifecycle-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* DOCUMENT STANDARDS */
+
+.standards-list {
+    display: grid;
+    gap: 14px;
+}
+
+.standard-item {
+    padding: 19px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.standard-item h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.standard-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notice {
+    padding: 25px;
+    background: var(--surface);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+}
+
+.notice p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 0;
+    background: #060913;
+    border-top: 1px solid var(--border);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.footer-logo span {
+    color: var(--purple-light);
+}
+
+.footer-top p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.footer-bottom p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    .category-grid,
+    .status-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .library-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .clear-btn {
+        grid-column: 1/-1;
+    }
+
+}
+
+@media(max-width:750px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        padding: 25px 5%;
+        background: var(--bg2);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .document-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .category-grid,
+    .status-grid,
+    .lifecycle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .clear-btn {
+        grid-column: auto;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="container navbar">
+
+<a href="index.html" class="logo">
+ARQISEN<span>.</span>
+</a>
+
+<button
+class="menu-toggle"
+id="menuToggle"
+aria-label="Toggle navigation"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+
+<ul class="nav-links" id="navLinks">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="research.html">Research</a></li>
+
+<li><a href="benchmarking.html">Benchmarking</a></li>
+
+<li>
+<a href="publications.html" class="active">
+Publications
+</a>
+</li>
+
+<li><a href="#library">Library</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="label">
+ARQISEN / DOCUMENTATION & PUBLICATIONS
+</div>
+
+<h1>
+Knowledge Documented.<br>
+<span>Research Preserved.</span>
+</h1>
+
+<p>
+
+The ARQISEN Publications and Documentation
+Centre is designed to organise, preserve and
+provide access to research outputs, technical
+reports, comparative studies, working documents
+and relevant knowledge resources.
+
+Our objective is to make research traceable,
+understandable and accessible while maintaining
+clear distinctions between preliminary work,
+completed studies and formally published research.
+
+</p>
+
+<div class="tags">
+
+<span class="tag">Research Papers</span>
+
+<span class="tag">Technical Reports</span>
+
+<span class="tag">White Papers</span>
+
+<span class="tag">Literature Reviews</span>
+
+<span class="tag">Research Documentation</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCUMENT CATEGORIES -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">01 / DOCUMENT CATEGORIES</div>
+
+<h2 class="section-title">
+A structured knowledge library.
+</h2>
+
+<p class="section-description">
+
+Different research outputs require different
+documentation formats. We will organise
+resources according to their purpose and status.
+
+</p>
+
+</div>
+
+
+<div class="category-grid">
+
+
+<div class="category-card">
+
+<div class="category-icon">📄</div>
+
+<h3>Research Papers</h3>
+
+<p>
+Original research, methodologies,
+results, discussion and conclusions.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<div class="category-icon">📊</div>
+
+<h3>Research Reports</h3>
+
+<p>
+Detailed investigations, findings,
+evidence and recommendations.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<div class="category-icon">📘</div>
+
+<h3>White Papers</h3>
+
+<p>
+Evidence-informed proposals,
+policy discussions and innovation frameworks.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<div class="category-icon">⚙</div>
+
+<h3>Technical Reports</h3>
+
+<p>
+Technical research, system design,
+evaluation and development documentation.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<div class="category-icon">📚</div>
+
+<h3>Literature Reviews</h3>
+
+<p>
+Reviews and synthesis of existing
+scientific publications and evidence.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<div class="category-icon">🌐</div>
+
+<h3>Comparative Studies</h3>
+
+<p>
+Indian and international model
+comparisons and benchmarking reports.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCUMENT LIBRARY -->
+
+<section class="alternate" id="library">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">02 / DIGITAL DOCUMENT LIBRARY</div>
+
+<h2 class="section-title">
+Explore research resources.
+</h2>
+
+<p class="section-description">
+
+Search ARQISEN's currently available public
+research resources. More documents will be
+added as research programmes develop.
+
+</p>
+
+</div>
+
+
+<div class="library-toolbar">
+
+<input
+type="search"
+id="searchInput"
+class="control"
+placeholder="Search documents, titles or IDs..."
+aria-label="Search documentation"
+>
+
+<select id="typeFilter"
+class="control"
+aria-label="Filter by document type">
+
+<option value="all">All Document Types</option>
+
+<option value="Programme Overview">
+Programme Overview
+</option>
+
+<option value="Research Resource">
+Research Resource
+</option>
+
+<option value="Research Paper">
+Research Paper
+</option>
+
+<option value="Technical Report">
+Technical Report
+</option>
+
+<option value="White Paper">
+White Paper
+</option>
+
+</select>
+
+
+<select id="domainFilter"
+class="control"
+aria-label="Filter by domain">
+
+<option value="all">All Research Domains</option>
+
+<option value="Healthcare">Healthcare</option>
+
+<option value="Education">Education</option>
+
+<option value="Infrastructure">Infrastructure</option>
+
+<option value="Science & Technology">
+Science & Technology
+</option>
+
+<option value="Public Systems">Public Systems</option>
+
+<option value="General">General</option>
+
+</select>
+
+
+<button class="clear-btn" id="clearFilters">
+Clear Filters
+</button>
+
+</div>
+
+
+<p class="results-info"
+id="resultCount"
+aria-live="polite">
+Loading resources...
+</p>
+
+
+<div class="document-grid" id="documentGrid">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PUBLICATION STATUS -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">03 / PUBLICATION STATUS</div>
+
+<h2 class="section-title">
+Transparency in research outputs.
+</h2>
+
+<p class="section-description">
+
+Research documents will be categorised
+according to their actual development stage.
+We will not describe an unfinished study
+as a completed publication.
+
+</p>
+
+</div>
+
+
+<div class="status-grid">
+
+
+<div class="status-card">
+
+<h3>
+<span class="status-dot"></span>
+Working Documents
+</h3>
+
+<p>
+
+Preliminary research materials,
+working frameworks, literature notes
+and programme documentation.
+
+</p>
+
+</div>
+
+
+<div class="status-card">
+
+<h3>
+<span class="status-dot"></span>
+Completed Reports
+</h3>
+
+<p>
+
+Research reports with documented
+methodology, findings, limitations
+and appropriate review.
+
+</p>
+
+</div>
+
+
+<div class="status-card">
+
+<h3>
+<span class="status-dot"></span>
+Published Research
+</h3>
+
+<p>
+
+Research outputs formally released
+through an identified publication
+platform or journal.
+
+</p>
+
+</div>
+
+
+</div>
+
+<div class="notice" style="margin-top:22px">
+
+<p>
+
+<strong>Current publication position:</strong>
+ARQISEN is establishing its initial research
+documentation system. No completed ARQISEN
+research paper or peer-reviewed publication
+is being claimed on this page.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCUMENT LIFECYCLE -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">04 / DOCUMENT LIFECYCLE</div>
+
+<h2 class="section-title">
+How research becomes a publication.
+</h2>
+
+<p class="section-description">
+
+Every formal research document should undergo
+an appropriate drafting, review and release process.
+
+</p>
+
+</div>
+
+
+<div class="lifecycle-grid">
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 01</span>
+
+<h3>Initial Draft</h3>
+
+<p>
+Prepare the initial document,
+define the scope and identify sources.
+</p>
+
+</div>
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 02</span>
+
+<h3>Evidence Review</h3>
+
+<p>
+Verify claims, sources, methods,
+data and supporting references.
+</p>
+
+</div>
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 03</span>
+
+<h3>Internal Review</h3>
+
+<p>
+Check structure, completeness,
+methodological quality and limitations.
+</p>
+
+</div>
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 04</span>
+
+<h3>Appropriate External Review</h3>
+
+<p>
+Seek qualified subject-matter or
+institutional review where required.
+</p>
+
+</div>
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 05</span>
+
+<h3>Finalisation</h3>
+
+<p>
+Finalise the approved version,
+references and document metadata.
+</p>
+
+</div>
+
+
+<div class="lifecycle-card">
+
+<span>STAGE 06</span>
+
+<h3>Publication & Archiving</h3>
+
+<p>
+Release suitable public materials
+and retain version history.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCUMENTATION STANDARDS -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">05 / DOCUMENTATION STANDARDS</div>
+
+<h2 class="section-title">
+Consistent documentation. Reliable research.
+</h2>
+
+<p class="section-description">
+
+ARQISEN will use structured documentation
+standards to support traceability, quality
+control and long-term knowledge preservation.
+
+</p>
+
+</div>
+
+
+<div class="standards-list">
+
+
+<div class="standard-item">
+
+<h3>Unique Document Identification</h3>
+
+<p>
+Every formal document should receive
+a unique identification code.
+</p>
+
+</div>
+
+
+<div class="standard-item">
+
+<h3>Version Control</h3>
+
+<p>
+Major revisions should be identified
+through version numbers and revision history.
+</p>
+
+</div>
+
+
+<div class="standard-item">
+
+<h3>Source Attribution</h3>
+
+<p>
+External claims, quotations, findings
+and data should have appropriate citations.
+</p>
+
+</div>
+
+
+<div class="standard-item">
+
+<h3>Research Status</h3>
+
+<p>
+Clearly distinguish draft, under-review,
+completed and formally published material.
+</p>
+
+</div>
+
+
+<div class="standard-item">
+
+<h3>Privacy and Confidentiality</h3>
+
+<p>
+Do not release confidential institutional
+records, restricted research information
+or identifiable participant data.
+</p>
+
+</div>
+
+
+<div class="standard-item">
+
+<h3>Archiving</h3>
+
+<p>
+Retain released versions and maintain
+appropriate documentation of changes.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CITATION AND REFERENCES -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">06 / REFERENCE INTEGRITY</div>
+
+<h2 class="section-title">
+Every claim should be traceable.
+</h2>
+
+<p class="section-description">
+
+The Publications Centre will distinguish
+between ARQISEN-generated research outputs
+and external publications used as references.
+
+</p>
+
+</div>
+
+
+<div class="category-grid">
+
+
+<div class="category-card">
+
+<h3>Original Research</h3>
+
+<p>
+Original investigations and findings
+should identify their research methodology,
+authors and limitations accurately.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<h3>External Publications</h3>
+
+<p>
+External research should retain its original
+authors, title, publisher and publication details.
+</p>
+
+</div>
+
+
+<div class="category-card">
+
+<h3>Research Interpretation</h3>
+
+<p>
+Interpretations and proposed improvements
+must be distinguished from established findings.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FINAL NOTICE -->
+
+<section>
+
+<div class="container">
+
+<div class="notice">
+
+<div class="label">DOCUMENTATION STATUS</div>
+
+<h2 style="font-size:24px;margin:13px 0">
+ARQISEN Documentation Centre — Version 1.0
+</h2>
+
+<p>
+
+This website currently provides a public
+catalogue of selected research resources.
+Its searchable records are stored in the
+page's JavaScript and are not yet connected
+to a persistent database or document-storage
+backend.
+
+Future versions will introduce secure
+document administration, controlled uploads,
+version history and publication management.
+
+The absence of a resource from this catalogue
+does not imply that no related research exists.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-top">
+
+<div class="footer-logo">
+ARQISEN<span>.</span>
+</div>
+
+<p>
+Research. Discover. Innovate. Transform.
+</p>
+
+<p>
+© <span id="year"></span> ARQISEN.
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+Applied Research, Quality, Innovation,
+Science, Evidence & Novelty.
+</p>
+
+<p style="margin-top:9px">
+Independent Research & Innovation Initiative.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* ======================================
+   INITIAL PUBLIC DOCUMENT CATALOGUE
+   ====================================== */
+
+const documents = [
+
+{
+id: "ARQ-HRP-001-OV-001",
+
+title:
+"Improving Patient Flow and Reducing Unnecessary Waiting in Government Hospitals",
+
+type: "Programme Overview",
+
+domain: "Healthcare",
+
+status: "Exploratory Programme",
+
+description:
+"Public overview of ARQISEN's initial healthcare systems research programme, including the research questions, potential investigation areas and proposed methodology.",
+
+date: "2026-12-07",
+
+link: "research.html",
+
+format: "Web Resource",
+
+keywords:
+"hospital patient flow healthcare opd waiting time research india"
+
+},
+
+{
+id: "ARQ-KR-001-BR-001",
+
+title:
+"Healthcare Global Benchmarking — Initial Knowledge Collection",
+
+type: "Research Resource",
+
+domain: "Healthcare",
+
+status: "Initial Review",
+
+description:
+"Initial comparative resource covering ABDM Scan & Share, Singapore HealthHub, the NHS App and Lean Healthcare approaches.",
+
+date: "2026-12-07",
+
+link: "benchmarking.html",
+
+format: "Web Resource",
+
+keywords:
+"global benchmarking india singapore uk international healthcare models"
+
+}
+
+];
+
+
+/* ======================================
+   RENDER DOCUMENTS SAFELY
+   ====================================== */
+
+const grid =
+document.getElementById("documentGrid");
+
+const count =
+document.getElementById("resultCount");
+
+const search =
+document.getElementById("searchInput");
+
+const typeFilter =
+document.getElementById("typeFilter");
+
+const domainFilter =
+document.getElementById("domainFilter");
+
+
+function escapeHTML(value) {
+
+    return String(value).replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]
+    );
+
+}
+
+
+function renderDocuments(records) {
+
+    grid.innerHTML = "";
+
+    count.textContent =
+        `${records.length} public resources found`;
+
+    if(records.length === 0) {
+
+        grid.innerHTML = `
+
+            <div class="empty-state">
+
+                <h3>No matching documents found.</h3>
+
+                <p>
+                    Try different keywords
+                    or clear the filters.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    records.forEach(document => {
+
+        const card = document.createElement("article");
+
+        card.className = "document-card";
+
+        const safeTitle =
+            escapeHTML(document.title);
+
+        const safeDescription =
+            escapeHTML(document.description);
+
+        const safeId =
+            escapeHTML(document.id);
+
+        const safeType =
+            escapeHTML(document.type);
+
+        const safeStatus =
+            escapeHTML(document.status);
+
+        const safeDate =
+            escapeHTML(document.date);
+
+
+        card.innerHTML = `
+
+            <div class="document-header">
+
+                <span class="document-type">
+                    ${safeType}
+                </span>
+
+                <span class="document-status">
+                    ${safeStatus}
+                </span>
+
+            </div>
+
+            <div class="document-id">
+                ${safeId}
+            </div>
+
+            <h3>${safeTitle}</h3>
+
+            <p>${safeDescription}</p>
+
+            <div class="document-meta">
+
+                <span>DATE: ${safeDate}</span>
+
+                <span>
+                    FORMAT: ${escapeHTML(document.format)}
+                </span>
+
+            </div>
+
+            <a
+                class="document-action"
+                href="${document.link}"
+            >
+                View Resource →
+            </a>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* ======================================
+   FILTERING
+   ====================================== */
+
+function filterDocuments() {
+
+    const query =
+        search.value.toLowerCase().trim();
+
+    const type =
+        typeFilter.value;
+
+    const domain =
+        domainFilter.value;
+
+
+    const filtered = documents.filter(document => {
+
+        const text = [
+
+            document.title,
+            document.description,
+            document.id,
+            document.type,
+            document.domain,
+            document.status,
+            document.keywords
+
+        ].join(" ").toLowerCase();
+
+
+        const matchesSearch =
+            !query || text.includes(query);
+
+        const matchesType =
+            type === "all" || document.type === type;
+
+        const matchesDomain =
+            domain === "all" || document.domain === domain;
+
+
+        return matchesSearch &&
+               matchesType &&
+               matchesDomain;
+
+    });
+
+
+    renderDocuments(filtered);
+
+}
+
+
+/* EVENTS */
+
+search.addEventListener(
+    "input",
+    filterDocuments
+);
+
+typeFilter.addEventListener(
+    "change",
+    filterDocuments
+);
+
+domainFilter.addEventListener(
+    "change",
+    filterDocuments
+);
+
+
+document.getElementById("clearFilters")
+.addEventListener("click", function() {
+
+    search.value = "";
+
+    typeFilter.value = "all";
+
+    domainFilter.value = "all";
+
+    filterDocuments();
+
+});
+
+
+/* MOBILE NAVIGATION */
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navLinks =
+document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const open =
+        navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+        open ? "×" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+
+document.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+
+/* FOOTER YEAR */
+
+document.getElementById("year")
+.textContent = new Date().getFullYear();
+
+
+/* INITIALISE */
+
+renderDocuments(documents);
+
+</script>
+
+</body>
+</html>
