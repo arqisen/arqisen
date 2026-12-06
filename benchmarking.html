@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Global Benchmarking & Knowledge Repository | ARQISEN</title>
+
+<meta name="description"
+content="ARQISEN Global Benchmarking and Knowledge Repository. Explore Indian projects, international models, research publications, technologies and comparative analysis.">
+
+<meta name="theme-color" content="#080b16">
+
+<style>
+
+:root {
+    --bg: #080b16;
+    --bg2: #0c1120;
+    --card: #11182a;
+    --surface: #151e33;
+    --purple: #8657ff;
+    --purple-light: #a58aff;
+    --cyan: #56d9e9;
+    --white: #f5f6fb;
+    --muted: #a7b0c4;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,22,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--purple-light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 100px 0;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.20), transparent 42%),
+    radial-gradient(circle at 10% 90%,
+    rgba(86,217,233,.07), transparent 35%);
+}
+
+.label {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,72px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #a58aff,
+        #56d9e9
+    );
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.tag {
+    padding: 7px 13px;
+    border: 1px solid rgba(134,87,255,.25);
+    border-radius: 30px;
+    background: rgba(134,87,255,.10);
+    color: #c5b3ff;
+    font-size: 11px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 80px 0;
+}
+
+.alternate {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-title {
+    font-size: clamp(28px,4vw,40px);
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FRAMEWORK CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.card {
+    padding: 27px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: rgba(134,87,255,.14);
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* DATABASE */
+
+.database-section {
+    background: var(--bg);
+}
+
+.database-toolbar {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.control {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 13px 14px;
+    border-radius: 8px;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.control:focus {
+    border-color: var(--purple);
+}
+
+.control option {
+    background: var(--card);
+}
+
+.clear-button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.result-info {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.model-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 27px;
+    transition: .3s;
+}
+
+.model-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.model-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.model-region {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.model-type {
+    color: #c5b3ff;
+    background: rgba(134,87,255,.12);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.model-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.model-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.model-card h4 {
+    font-size: 12px;
+    margin: 19px 0 8px;
+    color: var(--cyan);
+}
+
+.model-card ul {
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.model-card li {
+    margin: 7px 0;
+}
+
+.evidence-label {
+    display: inline-block;
+    color: #9be2be;
+    background: rgba(63,190,125,.09);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+.source-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.source-link:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--card);
+    border-radius: 12px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* COMPARISON */
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    background: var(--card);
+}
+
+th, td {
+    text-align: left;
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+th {
+    background: var(--surface);
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+td {
+    color: var(--muted);
+}
+
+tbody tr:hover {
+    background: rgba(134,87,255,.05);
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 17px;
+    line-height: 1.8;
+}
+
+/* EVALUATION */
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.evaluation-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.evaluation-card h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.evaluation-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* GAP ANALYSIS */
+
+.gap-list {
+    display: grid;
+    gap: 13px;
+}
+
+.gap-item {
+    padding: 21px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.gap-item h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.gap-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.note {
+    padding: 25px;
+    background: rgba(134,87,255,.09);
+    border-left: 3px solid var(--purple);
+    border-radius: 7px;
+    margin-top: 25px;
+}
+
+.note p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* REFERENCE LIBRARY */
+
+.source-list {
+    display: grid;
+    gap: 14px;
+}
+
+.source-item {
+    padding: 21px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.source-item h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.source-item p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.source-item a {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* NOTICE */
+
+.notice {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.notice p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 37px 0;
+    background: #060913;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.footer-logo span {
+    color: var(--purple-light);
+}
+
+.footer-content p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.footer-bottom p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .evaluation-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .database-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .clear-button {
+        grid-column: 1/-1;
+    }
+
+}
+
+@media(max-width:750px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        padding: 25px 5%;
+        background: var(--bg2);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .grid,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:500px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+    .database-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+<div class="container navbar">
+
+<a href="index.html" class="logo">
+ARQISEN<span>.</span>
+</a>
+
+<button class="menu-toggle"
+id="menuToggle"
+aria-label="Toggle navigation"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+
+<ul class="nav-links" id="navLinks">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="research.html">Research</a></li>
+
+<li><a href="benchmarking.html" class="active">
+Benchmarking</a></li>
+
+<li><a href="#database">Knowledge Library</a></li>
+
+<li><a href="#references">References</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="label">
+ARQISEN / KNOWLEDGE & BENCHMARKING
+</div>
+
+<h1>
+Study Existing.<br>
+<span>Discover Better.</span>
+</h1>
+
+<p>
+
+The ARQISEN Global Benchmarking & Knowledge
+Repository is designed to organise and evaluate
+existing projects, research publications,
+government initiatives, technologies and
+international models.
+
+Our objective is to understand what already works,
+identify documented limitations and explore
+opportunities for meaningful improvement.
+
+</p>
+
+<div class="hero-tags">
+
+<span class="tag">Indian Initiatives</span>
+
+<span class="tag">International Models</span>
+
+<span class="tag">Academic Research</span>
+
+<span class="tag">Comparative Analysis</span>
+
+<span class="tag">Knowledge Repository</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FRAMEWORK -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">01 / REPOSITORY FRAMEWORK</div>
+
+<h2 class="section-title">
+A structured approach to existing knowledge.
+</h2>
+
+<p class="section-description">
+
+Every proposed ARQISEN initiative should
+be informed by existing research and
+solutions before development begins.
+
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">🇮🇳</div>
+
+<h3>Indian Initiatives</h3>
+
+<p>
+Study Indian government programmes,
+startups, research institutions,
+NGOs and existing implementations.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🌐</div>
+
+<h3>International Models</h3>
+
+<p>
+Examine relevant programmes from
+different countries and understand
+their implementation approaches.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">📚</div>
+
+<h3>Academic Research</h3>
+
+<p>
+Investigate peer-reviewed studies,
+systematic reviews, scientific
+papers and research findings.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">⚙</div>
+
+<h3>Technology Models</h3>
+
+<p>
+Evaluate technical architectures,
+digital platforms, tools,
+infrastructure and technologies.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">📊</div>
+
+<h3>Comparative Analysis</h3>
+
+<p>
+Compare objectives, methodologies,
+costs, outcomes, limitations
+and implementation requirements.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🔬</div>
+
+<h3>Gap Identification</h3>
+
+<p>
+Identify opportunities for practical
+improvements and evidence-based
+adaptation.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- KNOWLEDGE LIBRARY -->
+
+<section class="alternate database-section"
+id="database">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">02 / KNOWLEDGE LIBRARY</div>
+
+<h2 class="section-title">
+Explore existing models.
+</h2>
+
+<p class="section-description">
+
+Search and filter our initial collection
+of Indian initiatives, international systems
+and research-based operational approaches.
+
+</p>
+
+</div>
+
+
+<div class="database-toolbar">
+
+<input
+type="search"
+id="searchInput"
+class="control"
+placeholder="Search models, projects, countries..."
+aria-label="Search knowledge library"
+>
+
+<select id="regionFilter" class="control"
+aria-label="Filter by region">
+
+<option value="all">All Regions</option>
+
+<option value="India">India</option>
+
+<option value="Singapore">Singapore</option>
+
+<option value="United Kingdom">United Kingdom</option>
+
+<option value="International">International</option>
+
+</select>
+
+
+<select id="typeFilter" class="control"
+aria-label="Filter by model type">
+
+<option value="all">All Model Types</option>
+
+<option value="Digital Healthcare">
+Digital Healthcare
+</option>
+
+<option value="Patient Services">
+Patient Services
+</option>
+
+<option value="Operational Research">
+Operational Research
+</option>
+
+</select>
+
+
+<button class="clear-button" id="clearFilters">
+Clear Filters
+</button>
+
+</div>
+
+
+<p class="result-info" id="resultCount"
+aria-live="polite">
+Loading knowledge library...
+</p>
+
+
+<div class="result-grid" id="modelGrid">
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- COMPARATIVE ANALYSIS -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">03 / COMPARATIVE ANALYSIS</div>
+
+<h2 class="section-title">
+Healthcare model comparison.
+</h2>
+
+<p class="section-description">
+
+An initial comparison of selected approaches
+relevant to ARQISEN-HRP-001.
+These systems solve different parts of the
+healthcare journey and should not be treated
+as direct substitutes.
+
+</p>
+
+</div>
+
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Capability</th>
+
+<th>ABDM Scan & Share</th>
+
+<th>HealthHub</th>
+
+<th>NHS App</th>
+
+<th>Lean Healthcare</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>QR-based OPD registration</td>
+
+<td>Yes</td>
+
+<td>Not established by cited source</td>
+
+<td>Not a core feature</td>
+
+<td>No</td>
+
+</tr>
+
+<tr>
+
+<td>Appointment management</td>
+
+<td>Integration-dependent</td>
+
+<td>Yes</td>
+
+<td>Yes, participating providers</td>
+
+<td>Process-based</td>
+
+</tr>
+
+<tr>
+
+<td>Queue number visibility</td>
+
+<td>Registration token workflow</td>
+
+<td>Yes</td>
+
+<td>Not a general live OPD queue feature</td>
+
+<td>Not inherent</td>
+
+</tr>
+
+<tr>
+
+<td>Live queue status</td>
+
+<td>Not established by cited source</td>
+
+<td>Yes, refreshable queue status</td>
+
+<td>Not a general live OPD queue feature</td>
+
+<td>Not inherent</td>
+
+</tr>
+
+<tr>
+
+<td>Referral information</td>
+
+<td>Not primary focus</td>
+
+<td>Institution-dependent services</td>
+
+<td>Yes</td>
+
+<td>Not inherent</td>
+
+</tr>
+
+<tr>
+
+<td>Operational workflow improvement</td>
+
+<td>Registration-focused</td>
+
+<td>Digital patient workflow</td>
+
+<td>Referral and appointment workflow</td>
+
+<td>Core focus</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="note">
+
+<p>
+
+<strong>Interpretation:</strong> The comparison
+describes capabilities documented in the
+referenced sources. It is not a complete audit
+of every capability available in each country.
+A feature marked as not established should not
+be interpreted as proof that it does not exist.
+
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- EVALUATION FRAMEWORK -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">04 / MODEL EVALUATION</div>
+
+<h2 class="section-title">
+How ARQISEN evaluates existing projects.
+</h2>
+
+<p class="section-description">
+
+Every model should be evaluated against
+a consistent framework before it is considered
+for adaptation or implementation.
+
+</p>
+
+</div>
+
+
+<div class="evaluation-grid">
+
+
+<div class="evaluation-card">
+
+<h3>01. Problem Fit</h3>
+
+<p>
+Does the model address the same problem
+that ARQISEN is investigating?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>02. Evidence Quality</h3>
+
+<p>
+Are its results supported by credible
+data, evaluation or research?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>03. Accessibility</h3>
+
+<p>
+Can intended users access the service
+regardless of income or digital ability?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>04. Affordability</h3>
+
+<p>
+What are its development, deployment,
+operational and maintenance costs?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>05. Technical Feasibility</h3>
+
+<p>
+Can the model work with available
+technology and infrastructure?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>06. Integration</h3>
+
+<p>
+Can it work with existing systems,
+institutions and operational processes?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>07. Scalability</h3>
+
+<p>
+Can the approach be expanded without
+losing quality or effectiveness?
+</p>
+
+</div>
+
+
+<div class="evaluation-card">
+
+<h3>08. Sustainability</h3>
+
+<p>
+Can it remain effective and maintainable
+over the long term?
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GAP IDENTIFICATION -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">05 / GAP IDENTIFICATION</div>
+
+<h2 class="section-title">
+From benchmarking to better solutions.
+</h2>
+
+<p class="section-description">
+
+Our benchmarking process should identify
+what is missing, what is inefficient
+and what could be improved.
+
+</p>
+
+</div>
+
+
+<div class="gap-list">
+
+
+<div class="gap-item">
+
+<h3>Documented Limitations</h3>
+
+<p>
+Record problems and limitations established
+through credible research or official
+implementation evidence.
+</p>
+
+</div>
+
+
+<div class="gap-item">
+
+<h3>Contextual Limitations</h3>
+
+<p>
+Identify challenges that arise when an
+otherwise successful model is transferred
+to different economic or institutional settings.
+</p>
+
+</div>
+
+
+<div class="gap-item">
+
+<h3>Operational Gaps</h3>
+
+<p>
+Examine workflow, staffing, coordination,
+accessibility and implementation barriers.
+</p>
+
+</div>
+
+
+<div class="gap-item">
+
+<h3>Technical Gaps</h3>
+
+<p>
+Investigate interoperability, infrastructure,
+maintenance, security and technical constraints.
+</p>
+
+</div>
+
+
+<div class="gap-item">
+
+<h3>Research Opportunities</h3>
+
+<p>
+Identify questions that remain unanswered
+and require additional investigation.
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="note">
+
+<p>
+
+<strong>Our principle:</strong>
+An opportunity is not a proven gap merely
+because we have not found a solution.
+Every claimed limitation must be supported
+by evidence or clearly labelled as a hypothesis.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ADAPTATION FRAMEWORK -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">06 / ADAPTATION FRAMEWORK</div>
+
+<h2 class="section-title">
+Learn globally. Adapt intelligently.
+</h2>
+
+<p class="section-description">
+
+A model that works in one country may not
+work in another. ARQISEN will evaluate
+adaptation before proposing implementation.
+
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<div class="card-icon">01</div>
+
+<h3>Understand the Original Model</h3>
+
+<p>
+Study its objectives, architecture,
+resources, operating conditions
+and intended population.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">02</div>
+
+<h3>Evaluate Local Conditions</h3>
+
+<p>
+Examine Indian socioeconomic factors,
+infrastructure, policies, institutions
+and user requirements.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">03</div>
+
+<h3>Design Adaptations</h3>
+
+<p>
+Determine what should be retained,
+modified, replaced or excluded.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">04</div>
+
+<h3>Assess Feasibility</h3>
+
+<p>
+Evaluate operational, technical,
+financial and ethical feasibility.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">05</div>
+
+<h3>Test Appropriately</h3>
+
+<p>
+Use an approved evaluation approach
+to test whether the adapted model works.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">06</div>
+
+<h3>Measure Outcomes</h3>
+
+<p>
+Compare results against defined
+baseline indicators and objectives.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INITIAL RESEARCH COLLECTION -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">07 / INITIAL REFERENCE COLLECTION</div>
+
+<h2 class="section-title">
+Verified starting references.
+</h2>
+
+<p class="section-description">
+
+The following sources establish the initial
+healthcare benchmarking collection.
+They should be read alongside the relevant
+limitations of each source.
+
+</p>
+
+</div>
+
+
+<div class="source-list">
+
+
+<div class="source-item">
+
+<h3>
+1. Ayushman Bharat Digital Mission —
+Scan & Share
+</h3>
+
+<p>
+National Health Authority documentation
+and information about QR-based OPD registration.
+</p>
+
+<a href="https://abdm.gov.in/scan-share/media"
+target="_blank" rel="noopener noreferrer">
+
+Official ABDM Resources →
+
+</a>
+
+</div>
+
+
+<div class="source-item">
+
+<h3>
+2. Singapore HealthHub —
+Pre-registration and Queue Numbers
+</h3>
+
+<p>
+Official instructions for appointment
+pre-registration, queue-number generation
+and queue-status checking. Availability
+depends on the institution.
+</p>
+
+<a href="https://support.healthhub.sg/hc/en-us/articles/52607597773849-How-do-I-pre-register-and-obtain-a-queue-number-for-my-appointment-using-HealthHub-app"
+target="_blank" rel="noopener noreferrer">
+
+Official HealthHub Documentation →
+
+</a>
+
+</div>
+
+
+<div class="source-item">
+
+<h3>
+3. NHS England Digital —
+Hospital and Specialist Appointments
+</h3>
+
+<p>
+Official documentation on referrals,
+appointments and patient portal integration.
+Features differ among participating providers.
+</p>
+
+<a href="https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app"
+target="_blank" rel="noopener noreferrer">
+
+Official NHS Documentation →
+
+</a>
+
+</div>
+
+
+<div class="source-item">
+
+<h3>
+4. Effects of Lean Healthcare on Patient Flow
+</h3>
+
+<p>
+A systematic review of 40 ambulatory-care
+studies evaluating waiting time, length
+of stay and process improvement.
+</p>
+
+<a href="https://pubmed.ncbi.nlm.nih.gov/32113632/"
+target="_blank" rel="noopener noreferrer">
+
+Read Systematic Review →
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH GOVERNANCE -->
+
+<section class="alternate">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="label">08 / REPOSITORY GOVERNANCE</div>
+
+<h2 class="section-title">
+Quality and transparency of knowledge.
+</h2>
+
+<p class="section-description">
+
+The repository must distinguish between
+verified facts, source-reported claims,
+research interpretations and hypotheses.
+
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<h3>Source Traceability</h3>
+
+<p>
+Every substantive claim should be
+connected to an identifiable source,
+publication or official record.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Evidence Classification</h3>
+
+<p>
+Distinguish official documentation,
+observational research, systematic
+reviews and unverified claims.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Review History</h3>
+
+<p>
+Record when a model was reviewed,
+what changed and whether new
+evidence affects earlier conclusions.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NOTICE -->
+
+<section>
+
+<div class="container">
+
+<div class="notice">
+
+<div class="label">REPOSITORY STATUS</div>
+
+<h3 style="margin:12px 0">
+Initial knowledge collection — Version 1.0
+</h3>
+
+<p>
+
+This page contains a small, curated
+starter collection of healthcare-related
+references. It is not an exhaustive database,
+formal systematic review or endorsement
+of the listed systems.
+
+The repository is publicly viewable.
+Do not publish confidential institutional
+documents, private correspondence,
+patient information or restricted research
+data here.
+
+The current search and filtering features
+operate locally in the browser. Persistent
+database functionality will be introduced
+in a later version.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-content">
+
+<div class="footer-logo">
+ARQISEN<span>.</span>
+</div>
+
+<p>
+Research. Discover. Innovate. Transform.
+</p>
+
+<p>
+© <span id="year"></span> ARQISEN.
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+Applied Research, Quality, Innovation,
+Science, Evidence & Novelty.
+</p>
+
+<p style="margin-top:9px">
+Independent Research & Innovation Initiative.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* ======================================
+   ARQISEN KNOWLEDGE LIBRARY
+   INITIAL STATIC DATASET
+   ====================================== */
+
+const models = [
+
+{
+id: "ARQ-KB-001",
+
+name: "ABDM Scan & Share",
+
+region: "India",
+
+type: "Digital Healthcare",
+
+domain: "Healthcare",
+
+category: "Digital Public Infrastructure",
+
+description:
+"An Ayushman Bharat Digital Mission service enabling QR-based OPD registration through ABHA-linked profile sharing with participating health facilities.",
+
+features: [
+"QR-based registration workflow",
+"ABHA-linked profile sharing",
+"OPD registration token workflow"
+],
+
+learning:
+"Study how registration processes can be simplified through existing national digital infrastructure.",
+
+limitations:
+"Registration is only one part of the patient journey. The cited material does not establish complete end-to-end patient-flow management.",
+
+evidence:
+"Official National Health Authority documentation",
+
+source:
+"https://abdm.gov.in/scan-share/media",
+
+keywords:
+"abdm india qr registration abha opd digital health government",
+
+review:
+"2026-12-07"
+
+},
+
+{
+
+id: "ARQ-KB-002",
+
+name: "HealthHub",
+
+region: "Singapore",
+
+type: "Patient Services",
+
+domain: "Healthcare",
+
+category: "National Digital Health Platform",
+
+description:
+"Singapore's digital health platform supports appointments, pre-registration and queue-number visibility at participating institutions.",
+
+features: [
+"Appointment booking and management",
+"Mobile pre-registration",
+"Queue-number generation",
+"Refreshable queue-status information"
+],
+
+learning:
+"Evaluate how patient-facing appointment and queue information can reduce uncertainty during hospital visits.",
+
+limitations:
+"Mobile registration availability depends on the healthcare institution. Queue visibility does not independently solve every hospital bottleneck.",
+
+evidence:
+"Official HealthHub documentation",
+
+source:
+"https://support.healthhub.sg/hc/en-us/articles/52607597773849-How-do-I-pre-register-and-obtain-a-queue-number-for-my-appointment-using-HealthHub-app",
+
+keywords:
+"singapore healthhub appointments queue number registration patient digital",
+
+review:
+"2026-12-07"
+
+},
+
+{
+
+id: "ARQ-KB-003",
+
+name: "NHS App — Hospital Appointments",
+
+region: "United Kingdom",
+
+type: "Patient Services",
+
+domain: "Healthcare",
+
+category: "National Digital Health Service",
+
+description:
+"The NHS App connects patients with hospital referral and appointment information through NHS referral services and participating providers' patient portals.",
+
+features: [
+"View hospital referrals",
+"View appointments",
+"Access supporting information",
+"Additional booking and notification features at participating providers"
+],
+
+learning:
+"Study integration between referral services and separate hospital patient portals.",
+
+limitations:
+"Available functionality varies by connected provider. It is not a universal live OPD queue-management system.",
+
+evidence:
+"Official NHS England Digital documentation",
+
+source:
+"https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app",
+
+keywords:
+"uk united kingdom nhs app referrals hospital appointments patient portal",
+
+review:
+"2026-12-07"
+
+},
+
+{
+
+id: "ARQ-KB-004",
+
+name: "Lean Healthcare — Patient Flow",
+
+region: "International",
+
+type: "Operational Research",
+
+domain: "Healthcare",
+
+category: "Process Improvement Framework",
+
+description:
+"A systematic review examining Lean Healthcare interventions in ambulatory care and their relationship with patient waiting times and length of stay.",
+
+features: [
+"Identification of non-value-added activities",
+"Workflow analysis",
+"Process redesign",
+"Reduction of avoidable delays"
+],
+
+learning:
+"Hospital workflow improvement can be investigated without assuming that new software is always necessary.",
+
+limitations:
+"The review reported limited evidence about financial savings and patient and staff satisfaction.",
+
+evidence:
+"Peer-reviewed systematic review indexed in PubMed",
+
+source:
+"https://pubmed.ncbi.nlm.nih.gov/32113632/",
+
+keywords:
+"lean healthcare patient flow waiting time ambulatory care international systematic review",
+
+review:
+"2026-12-07"
+
+}
+
+];
+
+
+/* ======================================
+   RENDER KNOWLEDGE LIBRARY
+   ====================================== */
+
+const modelGrid =
+document.getElementById("modelGrid");
+
+const resultCount =
+document.getElementById("resultCount");
+
+const searchInput =
+document.getElementById("searchInput");
+
+const regionFilter =
+document.getElementById("regionFilter");
+
+const typeFilter =
+document.getElementById("typeFilter");
+
+
+function renderModels(data) {
+
+    modelGrid.innerHTML = "";
+
+    resultCount.textContent =
+        `${data.length} research models / references found`;
+
+    if(data.length === 0) {
+
+        modelGrid.innerHTML = `
+            <div class="empty-state">
+                <h3>No matching references found.</h3>
+                <p>Try a different search or clear the filters.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    data.forEach(model => {
+
+        const card = document.createElement("article");
+
+        card.className = "model-card";
+
+        card.innerHTML = `
+
+            <div class="model-top">
+
+                <span class="model-region">
+                    ${model.region}
+                </span>
+
+                <span class="model-type">
+                    ${model.type}
+                </span>
+
+            </div>
+
+
+            <h3>${model.name}</h3>
+
+            <p>${model.description}</p>
+
+
+            <h4>Documented Features</h4>
+
+            <ul>
+
+                ${model.features.map(feature =>
+                    `<li>${feature}</li>`
+                ).join("")}
+
+            </ul>
+
+
+            <h4>Research Learning</h4>
+
+            <p>${model.learning}</p>
+
+
+            <h4>Limitations / Cautions</h4>
+
+            <p>${model.limitations}</p>
+
+
+            <span class="evidence-label">
+                ${model.evidence}
+            </span>
+
+            <br>
+
+            <a
+                class="source-link"
+                href="${model.source}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View Original Source →
+            </a>
+
+            <p style="margin-top:16px;font-size:10px">
+                RECORD: ${model.id}
+                <br>
+                LAST REVIEWED: ${model.review}
+            </p>
+
+        `;
+
+        modelGrid.appendChild(card);
+
+    });
+
+}
+
+
+/* ======================================
+   FILTER AND SEARCH
+   ====================================== */
+
+function applyFilters() {
+
+    const query =
+        searchInput.value.toLowerCase().trim();
+
+    const region =
+        regionFilter.value;
+
+    const type =
+        typeFilter.value;
+
+
+    const filtered = models.filter(model => {
+
+        const searchText = [
+
+            model.name,
+            model.region,
+            model.type,
+            model.domain,
+            model.category,
+            model.description,
+            model.learning,
+            model.limitations,
+            model.keywords
+
+        ].join(" ").toLowerCase();
+
+
+        const searchMatch =
+            !query || searchText.includes(query);
+
+        const regionMatch =
+            region === "all" ||
+            model.region === region;
+
+        const typeMatch =
+            type === "all" ||
+            model.type === type;
+
+        return searchMatch &&
+               regionMatch &&
+               typeMatch;
+
+    });
+
+
+    renderModels(filtered);
+
+}
+
+
+/* ======================================
+   EVENT LISTENERS
+   ====================================== */
+
+searchInput.addEventListener(
+    "input",
+    applyFilters
+);
+
+regionFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+typeFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+
+document.getElementById("clearFilters")
+.addEventListener("click", function() {
+
+    searchInput.value = "";
+
+    regionFilter.value = "all";
+
+    typeFilter.value = "all";
+
+    applyFilters();
+
+});
+
+
+/* ======================================
+   MOBILE NAVIGATION
+   ====================================== */
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navLinks =
+document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const open =
+        navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+        open ? "×" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+
+document.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+
+/* ======================================
+   COPYRIGHT
+   ====================================== */
+
+document.getElementById("year")
+.textContent = new Date().getFullYear();
+
+
+/* ======================================
+   INITIALISE DATABASE
+   ====================================== */
+
+renderModels(models);
+
+
+</script>
+
+</body>
+</html>
