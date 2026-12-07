@@ -2,16 +2,12 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ARQISEN | Administration</title>
-
 <meta name="robots" content="noindex,nofollow">
 
 <style>
-
 :root {
     --bg:#080b16;
     --sidebar:#0c1120;
@@ -63,9 +59,7 @@ button {
     justify-content:center;
     align-items:center;
     padding:25px;
-    background:
-    radial-gradient(circle at 80% 20%,
-    rgba(134,87,255,.18),transparent 40%);
+    background:radial-gradient(circle at 80% 20%,rgba(134,87,255,.18),transparent 40%);
 }
 
 .login-box {
@@ -85,7 +79,8 @@ button {
     margin-bottom:8px;
 }
 
-.login-logo span {
+.login-logo span,
+.sidebar-brand span {
     color:var(--purple-light);
 }
 
@@ -180,10 +175,6 @@ button {
     font-weight:900;
     letter-spacing:3px;
     padding:5px 12px 30px;
-}
-
-.sidebar-brand span {
-    color:var(--purple-light);
 }
 
 .sidebar-label {
@@ -594,7 +585,6 @@ tbody tr:hover {
 /* RESPONSIVE */
 
 @media(max-width:1100px) {
-
     .stats-grid {
         grid-template-columns:repeat(2,1fr);
     }
@@ -602,11 +592,9 @@ tbody tr:hover {
     .panel-grid {
         grid-template-columns:1fr;
     }
-
 }
 
 @media(max-width:750px) {
-
     .app-shell {
         grid-template-columns:1fr;
     }
@@ -659,11 +647,9 @@ tbody tr:hover {
     .topbar {
         height:70px;
     }
-
 }
 
 @media(max-width:500px) {
-
     .stats-grid {
         grid-template-columns:1fr 1fr;
     }
@@ -687,11 +673,8 @@ tbody tr:hover {
     .topbar h2 {
         font-size:16px;
     }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -719,9 +702,7 @@ Sign in using an authorised ARQISEN administrator account.
 <form id="loginForm">
 
 <div class="form-group">
-
 <label for="email">Email address</label>
-
 <input
 class="input"
 type="email"
@@ -729,13 +710,10 @@ id="email"
 autocomplete="username"
 required
 >
-
 </div>
 
 <div class="form-group">
-
 <label for="password">Password</label>
-
 <input
 class="input"
 type="password"
@@ -743,15 +721,13 @@ id="password"
 autocomplete="current-password"
 required
 >
-
 </div>
 
-<button class="primary-btn" id="loginButton">
+<button type="submit" class="primary-btn" id="loginButton">
 Sign In Securely
 </button>
 
-<div class="message" id="loginMessage"
-aria-live="polite"></div>
+<div class="message" id="loginMessage" aria-live="polite"></div>
 
 </form>
 
@@ -760,7 +736,6 @@ ARQISEN · PRIVATE ADMINISTRATION
 </div>
 
 </div>
-
 </div>
 
 
@@ -768,64 +743,34 @@ ARQISEN · PRIVATE ADMINISTRATION
 
 <div id="appShell" class="app-shell" hidden>
 
-
-<!-- SIDEBAR -->
-
 <aside class="sidebar">
 
 <div class="sidebar-brand">
 ARQISEN<span>.</span>
 </div>
 
-
 <div class="sidebar-label">WORKSPACE</div>
 
 <nav class="side-nav">
 
-<button class="active" data-module="dashboard">
-▦ Overview
-</button>
-
-<button data-module="programmes">
-⌕ Research Programmes
-</button>
-
-<button data-module="knowledge">
-◈ Knowledge Library
-</button>
-
-<button data-module="documents">
-▤ Documents
-</button>
-
-<button data-module="partnerships">
-♧ Partnerships
-</button>
-
-<button data-module="tasks">
-☑ Research Tasks
-</button>
+<button class="active" data-module="dashboard">▦ Overview</button>
+<button data-module="programmes">⌕ Research Programmes</button>
+<button data-module="knowledge">◈ Knowledge Library</button>
+<button data-module="documents">▤ Documents</button>
+<button data-module="partnerships">♧ Partnerships</button>
+<button data-module="tasks">☑ Research Tasks</button>
 
 </nav>
 
-
 <div class="sidebar-bottom">
-
 <p>Authenticated administrator</p>
-
-<button id="logoutButton">
-Sign Out
-</button>
-
+<button id="logoutButton">Sign Out</button>
 </div>
 
 </aside>
 
 
-<!-- MAIN CONTENT -->
-
 <main class="main-area">
-
 
 <div class="topbar">
 
@@ -841,18 +786,11 @@ Sign Out
 
 </div>
 
-
 <div id="mainContent">
-
-<div class="loading">
-Loading administration system...
+<div class="loading">Loading administration system...</div>
 </div>
-
-</div>
-
 
 </main>
-
 </div>
 
 
@@ -863,33 +801,24 @@ Loading administration system...
 <div class="modal">
 
 <div class="modal-header">
-
 <h2 id="modalTitle">New Record</h2>
 
-<button class="close-btn"
-id="closeModal"
-aria-label="Close">
+<button class="close-btn" id="closeModal" aria-label="Close">
 ×
 </button>
-
 </div>
 
 <form id="recordForm">
 
-<div class="form-grid" id="formFields">
-</div>
+<div class="form-grid" id="formFields"></div>
 
 <div class="modal-actions">
 
-<button type="button"
-class="action-btn secondary-btn"
-id="cancelModal">
+<button type="button" class="action-btn secondary-btn" id="cancelModal">
 Cancel
 </button>
 
-<button type="submit"
-class="action-btn"
-id="saveButton">
+<button type="submit" class="action-btn" id="saveButton">
 Save Record
 </button>
 
@@ -898,20 +827,15 @@ Save Record
 <div class="message" id="formMessage"></div>
 
 </form>
-
+</div>
 </div>
 
-</div>
-
-
-<div class="toast" id="toast"
-role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
 <!-- SUPABASE CLIENT -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 
 <script>
 
@@ -925,7 +849,14 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
 "sb_publishable_PPALKTy4hhLdJ2HmFInfHA_90QTO1-9";
 
-const supabase = window.supabase.createClient(
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("Supabase JS failed to load. Check your internet connection or CDN access.");
+}
+
+/* IMPORTANT: Use arqisenClient instead of supabase.
+   This prevents the duplicate declaration error. */
+
+const arqisenClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY,
     {
@@ -943,13 +874,9 @@ const supabase = window.supabase.createClient(
 ========================================== */
 
 let currentUser = null;
-
 let currentModule = "dashboard";
-
 let currentRecords = [];
-
 let editingRecord = null;
-
 let toastTimer = null;
 
 
@@ -960,14 +887,9 @@ let toastTimer = null;
 const moduleConfig = {
 
 programmes: {
-
     title: "Research Programmes",
-
-    subtitle:
-    "Manage ARQISEN research initiatives.",
-
+    subtitle: "Manage ARQISEN research initiatives.",
     table: "research_programmes",
-
     primaryKey: "programme_id",
 
     columns: [
@@ -979,28 +901,24 @@ programmes: {
     ],
 
     fields: [
-
         {
             name:"programme_id",
             label:"Programme ID",
             type:"text",
             required:true
         },
-
         {
             name:"title",
             label:"Programme Title",
             type:"text",
             required:true
         },
-
         {
             name:"domain",
             label:"Research Domain",
             type:"text",
             required:true
         },
-
         {
             name:"status",
             label:"Status",
@@ -1015,33 +933,23 @@ programmes: {
                 "archived"
             ]
         },
-
         {
             name:"summary",
             label:"Programme Summary",
             type:"textarea"
         },
-
         {
             name:"is_public",
             label:"Publish this programme publicly",
             type:"checkbox"
         }
-
     ]
-
 },
 
-
 knowledge: {
-
     title:"Knowledge & Benchmarking",
-
-    subtitle:
-    "Manage Indian and international research models.",
-
+    subtitle:"Manage Indian and international research models.",
     table:"knowledge_models",
-
     primaryKey:"record_id",
 
     columns:[
@@ -1053,103 +961,82 @@ knowledge: {
     ],
 
     fields:[
-
         {
             name:"record_id",
             label:"Record ID",
             type:"text",
             required:true
         },
-
         {
             name:"title",
             label:"Model Name",
             type:"text",
             required:true
         },
-
         {
             name:"country",
             label:"Country",
             type:"text",
             required:true
         },
-
         {
             name:"model_type",
             label:"Model Type",
             type:"text"
         },
-
         {
             name:"domain",
             label:"Research Domain",
             type:"text",
             required:true
         },
-
         {
             name:"description",
             label:"Description",
             type:"textarea"
         },
-
         {
             name:"strengths",
             label:"Strengths",
             type:"textarea"
         },
-
         {
             name:"limitations",
             label:"Limitations",
             type:"textarea"
         },
-
         {
             name:"evidence_class",
             label:"Evidence Classification",
             type:"text"
         },
-
         {
             name:"source_url",
             label:"Source URL",
             type:"url"
         },
-
         {
             name:"source_published_on",
             label:"Publication Date",
             type:"date"
         },
-
         {
             name:"reviewed_on",
             label:"Review Date",
             type:"date"
         },
-
         {
             name:"is_public",
             label:"Publish this record publicly",
             type:"checkbox"
         }
-
     ]
-
 },
 
-
 documents: {
-
     title:"Document Management",
-
-    subtitle:
-    "Manage reports, proposals and documentation.",
-
+    subtitle:"Manage reports, proposals and documentation.",
     table:"documents",
-
     primaryKey:"id",
 
     columns:[
@@ -1161,34 +1048,29 @@ documents: {
     ],
 
     fields:[
-
         {
             name:"document_code",
             label:"Document Code",
             type:"text",
             required:true
         },
-
         {
             name:"title",
             label:"Document Title",
             type:"text",
             required:true
         },
-
         {
             name:"document_type",
             label:"Document Type",
             type:"text",
             required:true
         },
-
         {
             name:"domain",
             label:"Research Domain",
             type:"text"
         },
-
         {
             name:"status",
             label:"Status",
@@ -1201,39 +1083,28 @@ documents: {
                 "archived"
             ]
         },
-
         {
             name:"summary",
             label:"Summary",
             type:"textarea"
         },
-
         {
             name:"storage_path",
             label:"Storage Path (optional)",
             type:"text"
         },
-
         {
             name:"is_public",
             label:"Make document publicly visible",
             type:"checkbox"
         }
-
     ]
-
 },
 
-
 partnerships: {
-
     title:"Institutional Partnerships",
-
-    subtitle:
-    "Manage prospective and active institutional relationships.",
-
+    subtitle:"Manage prospective and active institutional relationships.",
     table:"partnerships",
-
     primaryKey:"id",
 
     columns:[
@@ -1244,26 +1115,22 @@ partnerships: {
     ],
 
     fields:[
-
         {
             name:"organisation_name",
             label:"Organisation Name",
             type:"text",
             required:true
         },
-
         {
             name:"category",
             label:"Category",
             type:"text"
         },
-
         {
             name:"contact_email",
             label:"Contact Email",
             type:"email"
         },
-
         {
             name:"status",
             label:"Status",
@@ -1278,27 +1145,18 @@ partnerships: {
                 "closed"
             ]
         },
-
         {
             name:"notes",
             label:"Private Notes",
             type:"textarea"
         }
-
     ]
-
 },
 
-
 tasks: {
-
     title:"Research Tasks",
-
-    subtitle:
-    "Manage tasks, milestones and research activities.",
-
+    subtitle:"Manage tasks, milestones and research activities.",
     table:"programme_tasks",
-
     primaryKey:"id",
 
     columns:[
@@ -1310,27 +1168,23 @@ tasks: {
     ],
 
     fields:[
-
         {
             name:"programme_id",
             label:"Programme ID",
             type:"text",
             required:true
         },
-
         {
             name:"title",
             label:"Task Title",
             type:"text",
             required:true
         },
-
         {
             name:"description",
             label:"Description",
             type:"textarea"
         },
-
         {
             name:"status",
             label:"Status",
@@ -1343,7 +1197,6 @@ tasks: {
                 "blocked"
             ]
         },
-
         {
             name:"priority",
             label:"Priority",
@@ -1355,15 +1208,12 @@ tasks: {
                 "critical"
             ]
         },
-
         {
             name:"due_date",
             label:"Due Date",
             type:"date"
         }
-
     ]
-
 }
 
 };
@@ -1374,7 +1224,6 @@ tasks: {
 ========================================== */
 
 function escapeHTML(value) {
-
     return String(value ?? "").replace(
         /[&<>"']/g,
         character => ({
@@ -1385,19 +1234,14 @@ function escapeHTML(value) {
             "'":"&#39;"
         })[character]
     );
-
 }
 
 
 function showToast(message, isError = false) {
-
-    const toast =
-        document.getElementById("toast");
+    const toast = document.getElementById("toast");
 
     toast.textContent = message;
-
     toast.classList.toggle("error",isError);
-
     toast.style.display = "block";
 
     clearTimeout(toastTimer);
@@ -1405,12 +1249,10 @@ function showToast(message, isError = false) {
     toastTimer = setTimeout(() => {
         toast.style.display = "none";
     },4000);
-
 }
 
 
 function formatValue(value) {
-
     if(typeof value === "boolean") {
         return value ? "Yes" : "No";
     }
@@ -1424,7 +1266,6 @@ function formatValue(value) {
     }
 
     return escapeHTML(JSON.stringify(value));
-
 }
 
 
@@ -1437,75 +1278,50 @@ async function verifyAdministrator() {
     const {
         data,
         error
-    } = await supabase.rpc(
-        "arqisen_admin_check"
-    );
-
+    } = await arqisenClient.rpc("arqisen_admin_check");
 
     if(error) {
-
         throw new Error(
             "Administrator verification failed. " +
             "Check that the security SQL migration " +
             "has been executed. " + error.message
         );
-
     }
 
-
     if(data !== true) {
-
-        await supabase.auth.signOut();
+        await arqisenClient.auth.signOut();
 
         throw new Error(
             "This account is not authorised as an ARQISEN administrator."
         );
-
     }
 
     return true;
-
 }
 
 
 async function activateApplication(user) {
 
     try {
-
         await verifyAdministrator();
 
         currentUser = user;
 
-        document.getElementById(
-            "loginScreen"
-        ).hidden = true;
+        document.getElementById("loginScreen").hidden = true;
+        document.getElementById("appShell").hidden = false;
 
-        document.getElementById(
-            "appShell"
-        ).hidden = false;
-
-        document.getElementById(
-            "userEmail"
-        ).textContent = user.email || "Administrator";
+        document.getElementById("userEmail").textContent =
+            user.email || "Administrator";
 
         await showDashboard();
 
     } catch(error) {
+        document.getElementById("loginScreen").hidden = false;
+        document.getElementById("appShell").hidden = true;
 
-        document.getElementById(
-            "loginScreen"
-        ).hidden = false;
-
-        document.getElementById(
-            "appShell"
-        ).hidden = true;
-
-        document.getElementById(
-            "loginMessage"
-        ).textContent = error.message;
-
+        document.getElementById("loginMessage").textContent =
+            error.message;
     }
-
 }
 
 
@@ -1513,64 +1329,46 @@ async function activateApplication(user) {
    06. LOGIN
 ========================================== */
 
-document.getElementById(
-    "loginForm"
-).addEventListener("submit",async function(event) {
+document.getElementById("loginForm")
+.addEventListener("submit",async function(event) {
 
     event.preventDefault();
 
-    const button =
-        document.getElementById("loginButton");
-
-    const message =
-        document.getElementById("loginMessage");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("loginMessage");
 
     button.disabled = true;
-
     button.textContent = "Authenticating...";
-
     message.textContent = "";
 
-
     try {
-
         const email =
             document.getElementById("email").value.trim();
 
         const password =
             document.getElementById("password").value;
 
-
         const {
             data,
             error
-        } = await supabase.auth.signInWithPassword({
-
+        } = await arqisenClient.auth.signInWithPassword({
             email,
             password
-
         });
-
 
         if(error) {
             throw error;
         }
 
-
         await activateApplication(data.user);
 
-
     } catch(error) {
-
         message.textContent =
             error.message || "Login unsuccessful.";
 
     } finally {
-
         button.disabled = false;
-
         button.textContent = "Sign In Securely";
-
     }
 
 });
@@ -1580,29 +1378,18 @@ document.getElementById(
    07. LOGOUT
 ========================================== */
 
-document.getElementById(
-    "logoutButton"
-).addEventListener("click",async function() {
+document.getElementById("logoutButton")
+.addEventListener("click",async function() {
 
-    await supabase.auth.signOut();
+    await arqisenClient.auth.signOut();
 
     currentUser = null;
 
-    document.getElementById(
-        "appShell"
-    ).hidden = true;
+    document.getElementById("appShell").hidden = true;
+    document.getElementById("loginScreen").hidden = false;
 
-    document.getElementById(
-        "loginScreen"
-    ).hidden = false;
-
-    document.getElementById(
-        "password"
-    ).value = "";
-
-    document.getElementById(
-        "loginMessage"
-    ).textContent = "";
+    document.getElementById("password").value = "";
+    document.getElementById("loginMessage").textContent = "";
 
 });
 
@@ -1611,22 +1398,19 @@ document.getElementById(
    08. MODULE NAVIGATION
 ========================================== */
 
-document.querySelectorAll(
-    ".side-nav button"
-).forEach(button => {
+document.querySelectorAll(".side-nav button")
+.forEach(button => {
 
     button.addEventListener("click",function() {
 
-        document.querySelectorAll(
-            ".side-nav button"
-        ).forEach(item => {
+        document.querySelectorAll(".side-nav button")
+        .forEach(item => {
             item.classList.remove("active");
         });
 
         this.classList.add("active");
 
-        const module =
-            this.dataset.module;
+        const module = this.dataset.module;
 
         openModule(module);
 
@@ -1644,7 +1428,7 @@ async function getCount(table) {
     const {
         count,
         error
-    } = await supabase
+    } = await arqisenClient
         .from(table)
         .select("*", {
             count:"exact",
@@ -1656,7 +1440,6 @@ async function getCount(table) {
     }
 
     return count ?? 0;
-
 }
 
 
@@ -1664,23 +1447,15 @@ async function showDashboard() {
 
     currentModule = "dashboard";
 
-    document.getElementById(
-        "topTitle"
-    ).textContent = "Overview";
+    document.getElementById("topTitle").textContent = "Overview";
 
-
-    document.getElementById(
-        "mainContent"
-    ).innerHTML = `
+    document.getElementById("mainContent").innerHTML = `
 
         <div class="section-heading">
-
             <h1>Organisation Overview</h1>
-
             <p>
                 Welcome to the ARQISEN management system.
             </p>
-
         </div>
 
         <div class="loading">
@@ -1688,7 +1463,6 @@ async function showDashboard() {
         </div>
 
     `;
-
 
     try {
 
@@ -1708,11 +1482,10 @@ async function showDashboard() {
 
         ]);
 
-
         const {
             data:recent,
             error
-        } = await supabase
+        } = await arqisenClient
             .from("research_programmes")
             .select("programme_id,title,status,created_at")
             .order("created_at",{
@@ -1720,26 +1493,18 @@ async function showDashboard() {
             })
             .limit(5);
 
-
         if(error) {
             throw error;
         }
 
-
-        document.getElementById(
-            "mainContent"
-        ).innerHTML = `
+        document.getElementById("mainContent").innerHTML = `
 
         <div class="section-heading">
-
             <h1>Organisation Overview</h1>
-
             <p>
                 ARQISEN research, innovation and operations.
             </p>
-
         </div>
-
 
         <div class="stats-grid">
 
@@ -1769,11 +1534,9 @@ async function showDashboard() {
 
         </div>
 
-
         <div class="panel-grid">
 
             <div class="panel">
-
                 <h3>Recent Research Programmes</h3>
 
                 ${
@@ -1781,7 +1544,6 @@ async function showDashboard() {
                     ? recent.map(item => `
 
                         <div class="activity-item">
-
                             <strong>
                                 ${escapeHTML(item.title)}
                             </strong>
@@ -1791,7 +1553,6 @@ async function showDashboard() {
                                 ·
                                 ${escapeHTML(item.status)}
                             </span>
-
                         </div>
 
                     `).join("")
@@ -1804,9 +1565,7 @@ async function showDashboard() {
 
             </div>
 
-
             <div class="panel">
-
                 <h3>Workspace Status</h3>
 
                 <div class="activity-item">
@@ -1828,7 +1587,6 @@ async function showDashboard() {
                     <strong>Workspace</strong>
                     <span>ARQISEN Core</span>
                 </div>
-
             </div>
 
         </div>
@@ -1842,22 +1600,16 @@ async function showDashboard() {
 
     } catch(error) {
 
-        document.getElementById(
-            "mainContent"
-        ).innerHTML = `
+        document.getElementById("mainContent").innerHTML = `
 
             <div class="panel">
-
                 <h3>Dashboard data unavailable</h3>
-
                 <p>${escapeHTML(error.message)}</p>
-
             </div>
 
         `;
 
     }
-
 }
 
 
@@ -1868,11 +1620,8 @@ async function showDashboard() {
 async function openModule(module) {
 
     if(module === "dashboard") {
-
         await showDashboard();
-
         return;
-
     }
 
     if(!moduleConfig[module]) {
@@ -1881,24 +1630,16 @@ async function openModule(module) {
 
     currentModule = module;
 
-    const config =
-        moduleConfig[module];
+    const config = moduleConfig[module];
 
-    document.getElementById(
-        "topTitle"
-    ).textContent = config.title;
+    document.getElementById("topTitle").textContent =
+        config.title;
 
-
-    document.getElementById(
-        "mainContent"
-    ).innerHTML = `
+    document.getElementById("mainContent").innerHTML = `
 
         <div class="section-heading">
-
             <h1>${escapeHTML(config.title)}</h1>
-
             <p>${escapeHTML(config.subtitle)}</p>
-
         </div>
 
         <div class="loading">
@@ -1907,9 +1648,7 @@ async function openModule(module) {
 
     `;
 
-
     await loadRecords();
-
 }
 
 
@@ -1919,34 +1658,26 @@ async function openModule(module) {
 
 async function loadRecords() {
 
-    const config =
-        moduleConfig[currentModule];
-
+    const config = moduleConfig[currentModule];
 
     const {
         data,
         error
-    } = await supabase
+    } = await arqisenClient
         .from(config.table)
         .select("*")
         .order("created_at",{
             ascending:false
         });
 
-
     if(error) {
-
         showToast(error.message,true);
-
         return;
-
     }
-
 
     currentRecords = data || [];
 
     renderModule();
-
 }
 
 
@@ -1956,22 +1687,14 @@ async function loadRecords() {
 
 function renderModule() {
 
-    const config =
-        moduleConfig[currentModule];
+    const config = moduleConfig[currentModule];
 
-
-    document.getElementById(
-        "mainContent"
-    ).innerHTML = `
+    document.getElementById("mainContent").innerHTML = `
 
         <div class="section-heading">
-
             <h1>${escapeHTML(config.title)}</h1>
-
             <p>${escapeHTML(config.subtitle)}</p>
-
         </div>
-
 
         <div class="toolbar">
 
@@ -1988,61 +1711,45 @@ function renderModule() {
                 <button
                     class="action-btn secondary-btn"
                     id="exportButton">
-
                     Export CSV
-
                 </button>
 
                 <button
                     class="action-btn"
                     id="addButton">
-
                     + Add New
-
                 </button>
 
             </div>
-
         </div>
-
 
         <div id="tableArea"></div>
 
     `;
 
-
     renderTable(currentRecords);
 
-
-    document.getElementById(
-        "addButton"
-    ).addEventListener("click",function() {
+    document.getElementById("addButton")
+    .addEventListener("click",function() {
         openForm();
     });
 
+    document.getElementById("tableSearch")
+    .addEventListener("input",function() {
 
-    document.getElementById(
-        "tableSearch"
-    ).addEventListener("input",function() {
+        const query = this.value.toLowerCase().trim();
 
-        const query =
-            this.value.toLowerCase().trim();
-
-        const filtered =
-            currentRecords.filter(record =>
-                JSON.stringify(record)
-                    .toLowerCase()
-                    .includes(query)
-            );
+        const filtered = currentRecords.filter(record =>
+            JSON.stringify(record)
+                .toLowerCase()
+                .includes(query)
+        );
 
         renderTable(filtered);
-
     });
 
-
-    document.getElementById(
-        "exportButton"
-    ).addEventListener("click",exportCSV);
+    document.getElementById("exportButton")
+    .addEventListener("click",exportCSV);
 
 }
 
@@ -2053,93 +1760,71 @@ function renderModule() {
 
 function renderTable(records) {
 
-    const config =
-        moduleConfig[currentModule];
+    const config = moduleConfig[currentModule];
 
-    const tableArea =
-        document.getElementById("tableArea");
-
+    const tableArea = document.getElementById("tableArea");
 
     if(!records.length) {
 
         tableArea.innerHTML = `
-
             <div class="panel empty">
                 No records found.
                 Add your first record to get started.
             </div>
-
         `;
 
         return;
-
     }
 
+    const headers = config.columns.map(column =>
+        `<th>${escapeHTML(column[1])}</th>`
+    ).join("");
 
-    const headers =
-        config.columns.map(column =>
-            `<th>${escapeHTML(column[1])}</th>`
-        ).join("");
+    const rows = records.map(record => {
 
+        const cells = config.columns.map(column => {
 
-    const rows =
-        records.map(record => {
-
-            const cells = config.columns.map(column => {
-
-                const value = record[column[0]];
-
-                return `
-                    <td>${formatValue(value)}</td>
-                `;
-
-            }).join("");
-
-
-            const pk =
-                escapeHTML(
-                    record[config.primaryKey]
-                );
-
+            const value = record[column[0]];
 
             return `
-
-                <tr>
-
-                    ${cells}
-
-                    <td>
-
-                        <div class="table-actions">
-
-                            <button
-                                class="edit-btn"
-                                data-action="edit"
-                                data-id="${pk}">
-
-                                Edit
-
-                            </button>
-
-                            <button
-                                class="delete-btn"
-                                data-action="delete"
-                                data-id="${pk}">
-
-                                Delete
-
-                            </button>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
+                <td>${formatValue(value)}</td>
             `;
 
         }).join("");
 
+        const pk = escapeHTML(
+            record[config.primaryKey]
+        );
+
+        return `
+            <tr>
+
+                ${cells}
+
+                <td>
+                    <div class="table-actions">
+
+                        <button
+                            class="edit-btn"
+                            data-action="edit"
+                            data-id="${pk}">
+                            Edit
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            data-action="delete"
+                            data-id="${pk}">
+                            Delete
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
 
     tableArea.innerHTML = `
 
@@ -2148,15 +1833,10 @@ function renderTable(records) {
             <table>
 
                 <thead>
-
                     <tr>
-
                         ${headers}
-
                         <th>Actions</th>
-
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -2169,15 +1849,12 @@ function renderTable(records) {
 
     `;
 
-
-    tableArea.querySelectorAll(
-        "[data-action]"
-    ).forEach(button => {
+    tableArea.querySelectorAll("[data-action]")
+    .forEach(button => {
 
         button.addEventListener("click",function() {
 
             const id = this.dataset.id;
-
             const action = this.dataset.action;
 
             const record = currentRecords.find(
@@ -2212,187 +1889,135 @@ function openForm(record = null) {
 
     editingRecord = record;
 
-    const config =
-        moduleConfig[currentModule];
+    const config = moduleConfig[currentModule];
 
-    document.getElementById(
-        "modalTitle"
-    ).textContent =
+    document.getElementById("modalTitle").textContent =
         record ? "Edit Record" : "Create New Record";
 
-
-    const fields =
-        document.getElementById("formFields");
-
+    const fields = document.getElementById("formFields");
 
     fields.innerHTML = "";
-
 
     config.fields.forEach(field => {
 
         const existing =
             record ? record[field.name] : null;
 
-        const wrapper =
-            document.createElement("div");
+        const wrapper = document.createElement("div");
 
         wrapper.className =
             "form-group " +
             (field.type === "textarea" ? "full-width" : "");
 
-
-        const label =
-            document.createElement("label");
+        const label = document.createElement("label");
 
         label.textContent = field.label;
-
         label.htmlFor = "field_" + field.name;
 
         wrapper.appendChild(label);
 
-
         let input;
-
 
         if(field.type === "textarea") {
 
-            input =
-                document.createElement("textarea");
-
+            input = document.createElement("textarea");
             input.rows = 3;
-
             input.className = "input";
-
 
         } else if(field.type === "select") {
 
-            input =
-                document.createElement("select");
-
+            input = document.createElement("select");
             input.className = "input";
 
             field.options.forEach(option => {
 
-                const element =
-                    document.createElement("option");
+                const element = document.createElement("option");
 
                 element.value = option;
-
-                element.textContent =
-                    option.replaceAll("_"," ");
+                element.textContent = option.replaceAll("_"," ");
 
                 input.appendChild(element);
 
             });
 
-
         } else if(field.type === "checkbox") {
 
-            input =
-                document.createElement("input");
+            input = document.createElement("input");
 
             input.type = "checkbox";
-
             input.style.width = "18px";
-
             input.style.height = "18px";
-
 
         } else {
 
-            input =
-                document.createElement("input");
+            input = document.createElement("input");
 
-            input.type =
-                field.type || "text";
-
+            input.type = field.type || "text";
             input.className = "input";
 
         }
 
-
         input.id = "field_" + field.name;
-
         input.name = field.name;
-
         input.required = Boolean(field.required);
-
 
         if(field.type === "checkbox") {
 
-            input.checked =
-                Boolean(existing);
+            input.checked = Boolean(existing);
 
-        } else if(existing !== null &&
-                  existing !== undefined) {
+        } else if(existing !== null && existing !== undefined) {
 
             input.value = existing;
 
         }
 
-
         wrapper.appendChild(input);
-
         fields.appendChild(wrapper);
 
     });
 
+    document.getElementById("formMessage").textContent = "";
 
-    document.getElementById(
-        "formMessage"
-    ).textContent = "";
-
-
-    document.getElementById(
-        "modalOverlay"
-    ).hidden = false;
+    document.getElementById("modalOverlay").hidden = false;
 
 }
 
 
 function closeForm() {
 
-    document.getElementById(
-        "modalOverlay"
-    ).hidden = true;
+    document.getElementById("modalOverlay").hidden = true;
 
     editingRecord = null;
 
 }
 
 
-document.getElementById(
-    "closeModal"
-).addEventListener("click",closeForm);
+document.getElementById("closeModal")
+.addEventListener("click",closeForm);
 
 
-document.getElementById(
-    "cancelModal"
-).addEventListener("click",closeForm);
+document.getElementById("cancelModal")
+.addEventListener("click",closeForm);
 
 
 /* ==========================================
    15. SAVE RECORD
 ========================================== */
 
-document.getElementById(
-    "recordForm"
-).addEventListener("submit",async function(event) {
+document.getElementById("recordForm")
+.addEventListener("submit",async function(event) {
 
     event.preventDefault();
 
-    const config =
-        moduleConfig[currentModule];
+    const config = moduleConfig[currentModule];
 
     const payload = {};
 
-
     for(const field of config.fields) {
 
-        const input =
-            document.getElementById(
-                "field_" + field.name
-            );
+        const input = document.getElementById(
+            "field_" + field.name
+        );
 
         let value;
 
@@ -2425,31 +2050,22 @@ document.getElementById(
 
     }
 
-
     if(!editingRecord) {
-
-        payload.created_by =
-            currentUser.id;
-
+        payload.created_by = currentUser.id;
     }
 
-
-    const saveButton =
-        document.getElementById("saveButton");
+    const saveButton = document.getElementById("saveButton");
 
     saveButton.disabled = true;
-
     saveButton.textContent = "Saving...";
-
 
     try {
 
         let result;
 
-
         if(editingRecord) {
 
-            result = await supabase
+            result = await arqisenClient
                 .from(config.table)
                 .update(payload)
                 .eq(
@@ -2457,42 +2073,38 @@ document.getElementById(
                     editingRecord[config.primaryKey]
                 );
 
-
         } else {
 
-            result = await supabase
+            result = await arqisenClient
                 .from(config.table)
                 .insert(payload);
 
         }
 
-
         if(result.error) {
             throw result.error;
         }
 
+        const wasEditing = Boolean(editingRecord);
 
         closeForm();
 
         showToast(
-            editingRecord
+            wasEditing
             ? "Record updated successfully."
             : "Record created successfully."
         );
-
 
         await loadRecords();
 
     } catch(error) {
 
-        document.getElementById(
-            "formMessage"
-        ).textContent = error.message;
+        document.getElementById("formMessage").textContent =
+            error.message;
 
     } finally {
 
         saveButton.disabled = false;
-
         saveButton.textContent = "Save Record";
 
     }
@@ -2506,9 +2118,7 @@ document.getElementById(
 
 async function deleteRecord(record) {
 
-    const config =
-        moduleConfig[currentModule];
-
+    const config = moduleConfig[currentModule];
 
     const confirmed = confirm(
         "Permanently delete this record? " +
@@ -2519,12 +2129,11 @@ async function deleteRecord(record) {
         return;
     }
 
-
     try {
 
         const {
             error
-        } = await supabase
+        } = await arqisenClient
             .from(config.table)
             .delete()
             .eq(
@@ -2532,11 +2141,9 @@ async function deleteRecord(record) {
                 record[config.primaryKey]
             );
 
-
         if(error) {
             throw error;
         }
-
 
         showToast("Record deleted.");
 
@@ -2557,22 +2164,18 @@ async function deleteRecord(record) {
 
 function exportCSV() {
 
-    const config =
-        moduleConfig[currentModule];
+    const config = moduleConfig[currentModule];
 
     if(!currentRecords.length) {
 
         showToast("No records available to export.",true);
 
         return;
-
     }
-
 
     const columns = config.columns.map(
         column => column[0]
     );
-
 
     const csvCell = value => {
 
@@ -2589,9 +2192,7 @@ function exportCSV() {
         return '"' +
             content.replace(/"/g,'""') +
             '"';
-
     };
-
 
     const lines = [
 
@@ -2605,19 +2206,14 @@ function exportCSV() {
 
     ];
 
-
     const blob = new Blob(
         ["\uFEFF" + lines.join("\r\n")],
         {type:"text/csv;charset=utf-8;"}
     );
 
+    const url = URL.createObjectURL(blob);
 
-    const url =
-        URL.createObjectURL(blob);
-
-
-    const link =
-        document.createElement("a");
+    const link = document.createElement("a");
 
     link.href = url;
 
@@ -2646,13 +2242,11 @@ async function initialise() {
         const {
             data,
             error
-        } = await supabase.auth.getSession();
-
+        } = await arqisenClient.auth.getSession();
 
         if(error) {
             throw error;
         }
-
 
         if(data.session?.user) {
 
@@ -2664,9 +2258,8 @@ async function initialise() {
 
     } catch(error) {
 
-        document.getElementById(
-            "loginMessage"
-        ).textContent = error.message;
+        document.getElementById("loginMessage").textContent =
+            error.message;
 
     }
 
@@ -2677,20 +2270,15 @@ async function initialise() {
    19. AUTH STATE MONITOR
 ========================================== */
 
-supabase.auth.onAuthStateChange(
+arqisenClient.auth.onAuthStateChange(
     (event,session) => {
 
         if(event === "SIGNED_OUT") {
 
             currentUser = null;
 
-            document.getElementById(
-                "appShell"
-            ).hidden = true;
-
-            document.getElementById(
-                "loginScreen"
-            ).hidden = false;
+            document.getElementById("appShell").hidden = true;
+            document.getElementById("loginScreen").hidden = false;
 
         }
 
@@ -2707,5 +2295,4 @@ initialise();
 </script>
 
 </body>
-
 </html>
