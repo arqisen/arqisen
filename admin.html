@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARQISEN | Administration</title>
+
+<meta name="robots" content="noindex,nofollow">
+
+<style>
+
+:root {
+    --bg:#080b16;
+    --sidebar:#0c1120;
+    --card:#11182a;
+    --surface:#151e33;
+    --purple:#8657ff;
+    --purple-light:#a58aff;
+    --cyan:#56d9e9;
+    --white:#f5f6fb;
+    --muted:#a7b0c4;
+    --border:rgba(255,255,255,.09);
+    --green:#70d6a0;
+    --red:#f07886;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+
+button,input,select,textarea {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+.screen {
+    min-height:100vh;
+}
+
+/* LOGIN */
+
+.login-screen {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.18),transparent 40%);
+}
+
+.login-box {
+    width:100%;
+    max-width:430px;
+    padding:40px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+}
+
+.login-logo {
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:4px;
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.login-logo span {
+    color:var(--purple-light);
+}
+
+.login-subtitle {
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:35px;
+}
+
+.login-box h2 {
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+.login-box > p {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.form-group {
+    margin-bottom:17px;
+}
+
+.form-group label {
+    display:block;
+    font-size:12px;
+    margin-bottom:8px;
+    color:var(--muted);
+}
+
+.input {
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:white;
+    padding:13px;
+    border-radius:8px;
+    outline:none;
+}
+
+.input:focus {
+    border-color:var(--purple);
+}
+
+.primary-btn {
+    width:100%;
+    background:var(--purple);
+    color:white;
+    border:none;
+    padding:13px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.primary-btn:hover {
+    background:#7040e8;
+}
+
+.message {
+    font-size:12px;
+    margin-top:15px;
+    color:var(--red);
+    min-height:20px;
+}
+
+.login-footer {
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:25px;
+}
+
+/* APPLICATION */
+
+.app-shell {
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:250px 1fr;
+}
+
+.sidebar {
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+    padding:25px 15px;
+    min-height:100vh;
+}
+
+.sidebar-brand {
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:3px;
+    padding:5px 12px 30px;
+}
+
+.sidebar-brand span {
+    color:var(--purple-light);
+}
+
+.sidebar-label {
+    color:#65718a;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:2px;
+    padding:15px 12px 9px;
+}
+
+.side-nav {
+    display:grid;
+    gap:5px;
+}
+
+.side-nav button {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:11px 13px;
+    border:none;
+    border-radius:8px;
+    background:transparent;
+    color:var(--muted);
+    text-align:left;
+    font-size:12px;
+    transition:.2s;
+}
+
+.side-nav button:hover,
+.side-nav button.active {
+    color:white;
+    background:rgba(134,87,255,.17);
+}
+
+.side-nav button.active {
+    border-left:3px solid var(--purple);
+}
+
+.sidebar-bottom {
+    margin-top:40px;
+    border-top:1px solid var(--border);
+    padding:20px 10px;
+}
+
+.sidebar-bottom p {
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:12px;
+}
+
+.sidebar-bottom button {
+    background:rgba(240,120,134,.1);
+    color:var(--red);
+    border:1px solid rgba(240,120,134,.2);
+    border-radius:7px;
+    padding:9px 13px;
+    width:100%;
+}
+
+/* MAIN */
+
+.main-area {
+    min-width:0;
+    padding:0 30px 40px;
+}
+
+.topbar {
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    margin-bottom:32px;
+    gap:15px;
+}
+
+.topbar h2 {
+    font-size:19px;
+}
+
+.topbar p {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.user-info {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:11px;
+    color:var(--muted);
+}
+
+.user-badge {
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:rgba(134,87,255,.2);
+    display:grid;
+    place-items:center;
+    color:var(--purple-light);
+    font-weight:bold;
+}
+
+.section-heading {
+    margin-bottom:25px;
+}
+
+.section-heading h1 {
+    font-size:28px;
+    margin-bottom:6px;
+}
+
+.section-heading p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* DASHBOARD */
+
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:25px;
+}
+
+.stat-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:22px;
+}
+
+.stat-card span {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.stat-card h3 {
+    font-size:30px;
+    margin-top:11px;
+}
+
+.stat-card small {
+    display:block;
+    color:var(--cyan);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.panel-grid {
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:18px;
+}
+
+.panel {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:23px;
+    margin-bottom:18px;
+}
+
+.panel h3 {
+    font-size:15px;
+    margin-bottom:18px;
+}
+
+.panel p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.activity-item {
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom:none;
+}
+
+.activity-item strong {
+    display:block;
+    font-size:12px;
+}
+
+.activity-item span {
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* MODULE TOOLBAR */
+
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.toolbar input {
+    max-width:350px;
+}
+
+.toolbar-actions {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.action-btn {
+    padding:10px 15px;
+    border:none;
+    border-radius:7px;
+    background:var(--purple);
+    color:white;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.secondary-btn {
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:white;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x:auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:11px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:750px;
+}
+
+th,td {
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:11px;
+}
+
+th {
+    color:var(--cyan);
+    background:var(--surface);
+    font-weight:bold;
+}
+
+td {
+    color:var(--muted);
+}
+
+tbody tr:hover {
+    background:rgba(134,87,255,.045);
+}
+
+.table-actions {
+    display:flex;
+    gap:7px;
+}
+
+.edit-btn,.delete-btn {
+    padding:6px 9px;
+    border-radius:5px;
+    font-size:10px;
+    border:1px solid var(--border);
+}
+
+.edit-btn {
+    color:var(--cyan);
+    background:rgba(86,217,233,.08);
+}
+
+.delete-btn {
+    color:var(--red);
+    background:rgba(240,120,134,.08);
+}
+
+/* BADGES */
+
+.badge {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:rgba(134,87,255,.13);
+    color:var(--purple-light);
+    font-size:9px;
+}
+
+/* FORM MODAL */
+
+.modal-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.78);
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal {
+    width:100%;
+    max-width:620px;
+    max-height:90vh;
+    overflow:auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:28px;
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.modal-header h2 {
+    font-size:20px;
+}
+
+.close-btn {
+    background:none;
+    color:white;
+    border:none;
+    font-size:24px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.modal .form-group {
+    margin-bottom:13px;
+}
+
+.modal .full-width {
+    grid-column:1/-1;
+}
+
+.modal-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:22px;
+}
+
+/* MESSAGES */
+
+.toast {
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    background:var(--surface);
+    color:white;
+    border:1px solid var(--border);
+    border-left:4px solid var(--green);
+    border-radius:8px;
+    padding:15px 20px;
+    font-size:12px;
+    z-index:5000;
+    display:none;
+    max-width:min(400px,calc(100vw - 44px));
+}
+
+.error {
+    border-left-color:var(--red);
+}
+
+.empty {
+    padding:40px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.loading {
+    color:var(--cyan);
+    padding:25px;
+    font-size:12px;
+}
+
+.small-note {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+
+    .stats-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .panel-grid {
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:750px) {
+
+    .app-shell {
+        grid-template-columns:1fr;
+    }
+
+    .sidebar {
+        min-height:auto;
+        padding:12px;
+        border-right:none;
+        border-bottom:1px solid var(--border);
+    }
+
+    .sidebar-brand {
+        padding:8px;
+    }
+
+    .sidebar-label {
+        display:none;
+    }
+
+    .side-nav {
+        display:flex;
+        overflow-x:auto;
+    }
+
+    .side-nav button {
+        min-width:max-content;
+        width:auto;
+    }
+
+    .sidebar-bottom {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-top:12px;
+        padding:12px 8px 0;
+    }
+
+    .sidebar-bottom p {
+        margin:0;
+    }
+
+    .sidebar-bottom button {
+        width:auto;
+    }
+
+    .main-area {
+        padding:0 17px 30px;
+    }
+
+    .topbar {
+        height:70px;
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .stats-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat-card {
+        padding:16px;
+    }
+
+    .stat-card h3 {
+        font-size:24px;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .modal .full-width {
+        grid-column:auto;
+    }
+
+    .topbar h2 {
+        font-size:16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div id="loginScreen" class="screen login-screen">
+
+<div class="login-box">
+
+<div class="login-logo">
+ARQISEN<span>.</span>
+</div>
+
+<div class="login-subtitle">
+PRIVATE MANAGEMENT SYSTEM
+</div>
+
+<h2>Administrator Login</h2>
+
+<p>
+Sign in using an authorised ARQISEN administrator account.
+</p>
+
+<form id="loginForm">
+
+<div class="form-group">
+
+<label for="email">Email address</label>
+
+<input
+class="input"
+type="email"
+id="email"
+autocomplete="username"
+required
+>
+
+</div>
+
+<div class="form-group">
+
+<label for="password">Password</label>
+
+<input
+class="input"
+type="password"
+id="password"
+autocomplete="current-password"
+required
+>
+
+</div>
+
+<button class="primary-btn" id="loginButton">
+Sign In Securely
+</button>
+
+<div class="message" id="loginMessage"
+aria-live="polite"></div>
+
+</form>
+
+<div class="login-footer">
+ARQISEN · PRIVATE ADMINISTRATION
+</div>
+
+</div>
+
+</div>
+
+
+<!-- APPLICATION -->
+
+<div id="appShell" class="app-shell" hidden>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="sidebar-brand">
+ARQISEN<span>.</span>
+</div>
+
+
+<div class="sidebar-label">WORKSPACE</div>
+
+<nav class="side-nav">
+
+<button class="active" data-module="dashboard">
+▦ Overview
+</button>
+
+<button data-module="programmes">
+⌕ Research Programmes
+</button>
+
+<button data-module="knowledge">
+◈ Knowledge Library
+</button>
+
+<button data-module="documents">
+▤ Documents
+</button>
+
+<button data-module="partnerships">
+♧ Partnerships
+</button>
+
+<button data-module="tasks">
+☑ Research Tasks
+</button>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+<p>Authenticated administrator</p>
+
+<button id="logoutButton">
+Sign Out
+</button>
+
+</div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-area">
+
+
+<div class="topbar">
+
+<div>
+<h2 id="topTitle">Overview</h2>
+<p>ARQISEN Administration System</p>
+</div>
+
+<div class="user-info">
+<span id="userEmail"></span>
+<div class="user-badge">A</div>
+</div>
+
+</div>
+
+
+<div id="mainContent">
+
+<div class="loading">
+Loading administration system...
+</div>
+
+</div>
+
+
+</main>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h2 id="modalTitle">New Record</h2>
+
+<button class="close-btn"
+id="closeModal"
+aria-label="Close">
+×
+</button>
+
+</div>
+
+<form id="recordForm">
+
+<div class="form-grid" id="formFields">
+</div>
+
+<div class="modal-actions">
+
+<button type="button"
+class="action-btn secondary-btn"
+id="cancelModal">
+Cancel
+</button>
+
+<button type="submit"
+class="action-btn"
+id="saveButton">
+Save Record
+</button>
+
+</div>
+
+<div class="message" id="formMessage"></div>
+
+</form>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"
+role="status" aria-live="polite"></div>
+
+
+<!-- SUPABASE CLIENT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* ==========================================
+   01. SUPABASE CONFIGURATION
+========================================== */
+
+const SUPABASE_URL =
+"https://mebfdokcjbkyaimzxfyy.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_PPALKTy4hhLdJ2HmFInfHA_90QTO1-9";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+
+
+/* ==========================================
+   02. APPLICATION STATE
+========================================== */
+
+let currentUser = null;
+
+let currentModule = "dashboard";
+
+let currentRecords = [];
+
+let editingRecord = null;
+
+let toastTimer = null;
+
+
+/* ==========================================
+   03. MODULE CONFIGURATION
+========================================== */
+
+const moduleConfig = {
+
+programmes: {
+
+    title: "Research Programmes",
+
+    subtitle:
+    "Manage ARQISEN research initiatives.",
+
+    table: "research_programmes",
+
+    primaryKey: "programme_id",
+
+    columns: [
+        ["programme_id","Programme ID"],
+        ["title","Title"],
+        ["domain","Domain"],
+        ["status","Status"],
+        ["is_public","Public"]
+    ],
+
+    fields: [
+
+        {
+            name:"programme_id",
+            label:"Programme ID",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"title",
+            label:"Programme Title",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"domain",
+            label:"Research Domain",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"status",
+            label:"Status",
+            type:"select",
+            options:[
+                "planning",
+                "desk_research",
+                "protocol_preparation",
+                "awaiting_approval",
+                "active",
+                "completed",
+                "archived"
+            ]
+        },
+
+        {
+            name:"summary",
+            label:"Programme Summary",
+            type:"textarea"
+        },
+
+        {
+            name:"is_public",
+            label:"Publish this programme publicly",
+            type:"checkbox"
+        }
+
+    ]
+
+},
+
+
+knowledge: {
+
+    title:"Knowledge & Benchmarking",
+
+    subtitle:
+    "Manage Indian and international research models.",
+
+    table:"knowledge_models",
+
+    primaryKey:"record_id",
+
+    columns:[
+        ["record_id","Record ID"],
+        ["title","Title"],
+        ["country","Country"],
+        ["domain","Domain"],
+        ["evidence_class","Evidence"]
+    ],
+
+    fields:[
+
+        {
+            name:"record_id",
+            label:"Record ID",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"title",
+            label:"Model Name",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"country",
+            label:"Country",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"model_type",
+            label:"Model Type",
+            type:"text"
+        },
+
+        {
+            name:"domain",
+            label:"Research Domain",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"description",
+            label:"Description",
+            type:"textarea"
+        },
+
+        {
+            name:"strengths",
+            label:"Strengths",
+            type:"textarea"
+        },
+
+        {
+            name:"limitations",
+            label:"Limitations",
+            type:"textarea"
+        },
+
+        {
+            name:"evidence_class",
+            label:"Evidence Classification",
+            type:"text"
+        },
+
+        {
+            name:"source_url",
+            label:"Source URL",
+            type:"url"
+        },
+
+        {
+            name:"source_published_on",
+            label:"Publication Date",
+            type:"date"
+        },
+
+        {
+            name:"reviewed_on",
+            label:"Review Date",
+            type:"date"
+        },
+
+        {
+            name:"is_public",
+            label:"Publish this record publicly",
+            type:"checkbox"
+        }
+
+    ]
+
+},
+
+
+documents: {
+
+    title:"Document Management",
+
+    subtitle:
+    "Manage reports, proposals and documentation.",
+
+    table:"documents",
+
+    primaryKey:"id",
+
+    columns:[
+        ["document_code","Document ID"],
+        ["title","Title"],
+        ["document_type","Type"],
+        ["status","Status"],
+        ["is_public","Public"]
+    ],
+
+    fields:[
+
+        {
+            name:"document_code",
+            label:"Document Code",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"title",
+            label:"Document Title",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"document_type",
+            label:"Document Type",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"domain",
+            label:"Research Domain",
+            type:"text"
+        },
+
+        {
+            name:"status",
+            label:"Status",
+            type:"select",
+            options:[
+                "draft",
+                "under_review",
+                "approved",
+                "published",
+                "archived"
+            ]
+        },
+
+        {
+            name:"summary",
+            label:"Summary",
+            type:"textarea"
+        },
+
+        {
+            name:"storage_path",
+            label:"Storage Path (optional)",
+            type:"text"
+        },
+
+        {
+            name:"is_public",
+            label:"Make document publicly visible",
+            type:"checkbox"
+        }
+
+    ]
+
+},
+
+
+partnerships: {
+
+    title:"Institutional Partnerships",
+
+    subtitle:
+    "Manage prospective and active institutional relationships.",
+
+    table:"partnerships",
+
+    primaryKey:"id",
+
+    columns:[
+        ["organisation_name","Organisation"],
+        ["category","Category"],
+        ["status","Status"],
+        ["contact_email","Contact"]
+    ],
+
+    fields:[
+
+        {
+            name:"organisation_name",
+            label:"Organisation Name",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"category",
+            label:"Category",
+            type:"text"
+        },
+
+        {
+            name:"contact_email",
+            label:"Contact Email",
+            type:"email"
+        },
+
+        {
+            name:"status",
+            label:"Status",
+            type:"select",
+            options:[
+                "prospective",
+                "contacted",
+                "discussion",
+                "approved",
+                "active",
+                "declined",
+                "closed"
+            ]
+        },
+
+        {
+            name:"notes",
+            label:"Private Notes",
+            type:"textarea"
+        }
+
+    ]
+
+},
+
+
+tasks: {
+
+    title:"Research Tasks",
+
+    subtitle:
+    "Manage tasks, milestones and research activities.",
+
+    table:"programme_tasks",
+
+    primaryKey:"id",
+
+    columns:[
+        ["programme_id","Programme"],
+        ["title","Task"],
+        ["status","Status"],
+        ["priority","Priority"],
+        ["due_date","Due Date"]
+    ],
+
+    fields:[
+
+        {
+            name:"programme_id",
+            label:"Programme ID",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"title",
+            label:"Task Title",
+            type:"text",
+            required:true
+        },
+
+        {
+            name:"description",
+            label:"Description",
+            type:"textarea"
+        },
+
+        {
+            name:"status",
+            label:"Status",
+            type:"select",
+            options:[
+                "pending",
+                "in_progress",
+                "under_review",
+                "completed",
+                "blocked"
+            ]
+        },
+
+        {
+            name:"priority",
+            label:"Priority",
+            type:"select",
+            options:[
+                "low",
+                "medium",
+                "high",
+                "critical"
+            ]
+        },
+
+        {
+            name:"due_date",
+            label:"Due Date",
+            type:"date"
+        }
+
+    ]
+
+}
+
+};
+
+
+/* ==========================================
+   04. UTILITIES
+========================================== */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        character => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        })[character]
+    );
+
+}
+
+
+function showToast(message, isError = false) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.toggle("error",isError);
+
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    },4000);
+
+}
+
+
+function formatValue(value) {
+
+    if(typeof value === "boolean") {
+        return value ? "Yes" : "No";
+    }
+
+    if(value === null || value === undefined || value === "") {
+        return "—";
+    }
+
+    if(typeof value === "string") {
+        return escapeHTML(value);
+    }
+
+    return escapeHTML(JSON.stringify(value));
+
+}
+
+
+/* ==========================================
+   05. ACCESS VERIFICATION
+========================================== */
+
+async function verifyAdministrator() {
+
+    const {
+        data,
+        error
+    } = await supabase.rpc(
+        "arqisen_admin_check"
+    );
+
+
+    if(error) {
+
+        throw new Error(
+            "Administrator verification failed. " +
+            "Check that the security SQL migration " +
+            "has been executed. " + error.message
+        );
+
+    }
+
+
+    if(data !== true) {
+
+        await supabase.auth.signOut();
+
+        throw new Error(
+            "This account is not authorised as an ARQISEN administrator."
+        );
+
+    }
+
+    return true;
+
+}
+
+
+async function activateApplication(user) {
+
+    try {
+
+        await verifyAdministrator();
+
+        currentUser = user;
+
+        document.getElementById(
+            "loginScreen"
+        ).hidden = true;
+
+        document.getElementById(
+            "appShell"
+        ).hidden = false;
+
+        document.getElementById(
+            "userEmail"
+        ).textContent = user.email || "Administrator";
+
+        await showDashboard();
+
+    } catch(error) {
+
+        document.getElementById(
+            "loginScreen"
+        ).hidden = false;
+
+        document.getElementById(
+            "appShell"
+        ).hidden = true;
+
+        document.getElementById(
+            "loginMessage"
+        ).textContent = error.message;
+
+    }
+
+}
+
+
+/* ==========================================
+   06. LOGIN
+========================================== */
+
+document.getElementById(
+    "loginForm"
+).addEventListener("submit",async function(event) {
+
+    event.preventDefault();
+
+    const button =
+        document.getElementById("loginButton");
+
+    const message =
+        document.getElementById("loginMessage");
+
+    button.disabled = true;
+
+    button.textContent = "Authenticating...";
+
+    message.textContent = "";
+
+
+    try {
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+
+        const {
+            data,
+            error
+        } = await supabase.auth.signInWithPassword({
+
+            email,
+            password
+
+        });
+
+
+        if(error) {
+            throw error;
+        }
+
+
+        await activateApplication(data.user);
+
+
+    } catch(error) {
+
+        message.textContent =
+            error.message || "Login unsuccessful.";
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Sign In Securely";
+
+    }
+
+});
+
+
+/* ==========================================
+   07. LOGOUT
+========================================== */
+
+document.getElementById(
+    "logoutButton"
+).addEventListener("click",async function() {
+
+    await supabase.auth.signOut();
+
+    currentUser = null;
+
+    document.getElementById(
+        "appShell"
+    ).hidden = true;
+
+    document.getElementById(
+        "loginScreen"
+    ).hidden = false;
+
+    document.getElementById(
+        "password"
+    ).value = "";
+
+    document.getElementById(
+        "loginMessage"
+    ).textContent = "";
+
+});
+
+
+/* ==========================================
+   08. MODULE NAVIGATION
+========================================== */
+
+document.querySelectorAll(
+    ".side-nav button"
+).forEach(button => {
+
+    button.addEventListener("click",function() {
+
+        document.querySelectorAll(
+            ".side-nav button"
+        ).forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        const module =
+            this.dataset.module;
+
+        openModule(module);
+
+    });
+
+});
+
+
+/* ==========================================
+   09. DASHBOARD
+========================================== */
+
+async function getCount(table) {
+
+    const {
+        count,
+        error
+    } = await supabase
+        .from(table)
+        .select("*", {
+            count:"exact",
+            head:true
+        });
+
+    if(error) {
+        throw error;
+    }
+
+    return count ?? 0;
+
+}
+
+
+async function showDashboard() {
+
+    currentModule = "dashboard";
+
+    document.getElementById(
+        "topTitle"
+    ).textContent = "Overview";
+
+
+    document.getElementById(
+        "mainContent"
+    ).innerHTML = `
+
+        <div class="section-heading">
+
+            <h1>Organisation Overview</h1>
+
+            <p>
+                Welcome to the ARQISEN management system.
+            </p>
+
+        </div>
+
+        <div class="loading">
+            Loading organisation data...
+        </div>
+
+    `;
+
+
+    try {
+
+        const [
+            programmes,
+            knowledge,
+            documents,
+            partnerships,
+            tasks
+        ] = await Promise.all([
+
+            getCount("research_programmes"),
+            getCount("knowledge_models"),
+            getCount("documents"),
+            getCount("partnerships"),
+            getCount("programme_tasks")
+
+        ]);
+
+
+        const {
+            data:recent,
+            error
+        } = await supabase
+            .from("research_programmes")
+            .select("programme_id,title,status,created_at")
+            .order("created_at",{
+                ascending:false
+            })
+            .limit(5);
+
+
+        if(error) {
+            throw error;
+        }
+
+
+        document.getElementById(
+            "mainContent"
+        ).innerHTML = `
+
+        <div class="section-heading">
+
+            <h1>Organisation Overview</h1>
+
+            <p>
+                ARQISEN research, innovation and operations.
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Research Programmes</span>
+                <h3>${programmes}</h3>
+                <small>Registered programmes</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Knowledge Records</span>
+                <h3>${knowledge}</h3>
+                <small>Benchmarking resources</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Documents</span>
+                <h3>${documents}</h3>
+                <small>Documentation records</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Partnerships</span>
+                <h3>${partnerships}</h3>
+                <small>Institutional records</small>
+            </div>
+
+        </div>
+
+
+        <div class="panel-grid">
+
+            <div class="panel">
+
+                <h3>Recent Research Programmes</h3>
+
+                ${
+                    recent.length
+                    ? recent.map(item => `
+
+                        <div class="activity-item">
+
+                            <strong>
+                                ${escapeHTML(item.title)}
+                            </strong>
+
+                            <span>
+                                ${escapeHTML(item.programme_id)}
+                                ·
+                                ${escapeHTML(item.status)}
+                            </span>
+
+                        </div>
+
+                    `).join("")
+                    : `
+                        <div class="empty">
+                            No research programmes registered yet.
+                        </div>
+                    `
+                }
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Workspace Status</h3>
+
+                <div class="activity-item">
+                    <strong>Authentication</strong>
+                    <span>Administrator verified</span>
+                </div>
+
+                <div class="activity-item">
+                    <strong>Research Tasks</strong>
+                    <span>${tasks} registered tasks</span>
+                </div>
+
+                <div class="activity-item">
+                    <strong>Database</strong>
+                    <span>Connected</span>
+                </div>
+
+                <div class="activity-item">
+                    <strong>Workspace</strong>
+                    <span>ARQISEN Core</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="small-note">
+            Statistics reflect records accessible to the
+            authenticated administrator.
+        </p>
+
+        `;
+
+    } catch(error) {
+
+        document.getElementById(
+            "mainContent"
+        ).innerHTML = `
+
+            <div class="panel">
+
+                <h3>Dashboard data unavailable</h3>
+
+                <p>${escapeHTML(error.message)}</p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* ==========================================
+   10. MODULE OPENING
+========================================== */
+
+async function openModule(module) {
+
+    if(module === "dashboard") {
+
+        await showDashboard();
+
+        return;
+
+    }
+
+    if(!moduleConfig[module]) {
+        return;
+    }
+
+    currentModule = module;
+
+    const config =
+        moduleConfig[module];
+
+    document.getElementById(
+        "topTitle"
+    ).textContent = config.title;
+
+
+    document.getElementById(
+        "mainContent"
+    ).innerHTML = `
+
+        <div class="section-heading">
+
+            <h1>${escapeHTML(config.title)}</h1>
+
+            <p>${escapeHTML(config.subtitle)}</p>
+
+        </div>
+
+        <div class="loading">
+            Loading records...
+        </div>
+
+    `;
+
+
+    await loadRecords();
+
+}
+
+
+/* ==========================================
+   11. LOAD RECORDS
+========================================== */
+
+async function loadRecords() {
+
+    const config =
+        moduleConfig[currentModule];
+
+
+    const {
+        data,
+        error
+    } = await supabase
+        .from(config.table)
+        .select("*")
+        .order("created_at",{
+            ascending:false
+        });
+
+
+    if(error) {
+
+        showToast(error.message,true);
+
+        return;
+
+    }
+
+
+    currentRecords = data || [];
+
+    renderModule();
+
+}
+
+
+/* ==========================================
+   12. RENDER MODULE
+========================================== */
+
+function renderModule() {
+
+    const config =
+        moduleConfig[currentModule];
+
+
+    document.getElementById(
+        "mainContent"
+    ).innerHTML = `
+
+        <div class="section-heading">
+
+            <h1>${escapeHTML(config.title)}</h1>
+
+            <p>${escapeHTML(config.subtitle)}</p>
+
+        </div>
+
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="tableSearch"
+                class="input"
+                placeholder="Search records..."
+                aria-label="Search records"
+            >
+
+            <div class="toolbar-actions">
+
+                <button
+                    class="action-btn secondary-btn"
+                    id="exportButton">
+
+                    Export CSV
+
+                </button>
+
+                <button
+                    class="action-btn"
+                    id="addButton">
+
+                    + Add New
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="tableArea"></div>
+
+    `;
+
+
+    renderTable(currentRecords);
+
+
+    document.getElementById(
+        "addButton"
+    ).addEventListener("click",function() {
+        openForm();
+    });
+
+
+    document.getElementById(
+        "tableSearch"
+    ).addEventListener("input",function() {
+
+        const query =
+            this.value.toLowerCase().trim();
+
+        const filtered =
+            currentRecords.filter(record =>
+                JSON.stringify(record)
+                    .toLowerCase()
+                    .includes(query)
+            );
+
+        renderTable(filtered);
+
+    });
+
+
+    document.getElementById(
+        "exportButton"
+    ).addEventListener("click",exportCSV);
+
+}
+
+
+/* ==========================================
+   13. TABLE RENDERING
+========================================== */
+
+function renderTable(records) {
+
+    const config =
+        moduleConfig[currentModule];
+
+    const tableArea =
+        document.getElementById("tableArea");
+
+
+    if(!records.length) {
+
+        tableArea.innerHTML = `
+
+            <div class="panel empty">
+                No records found.
+                Add your first record to get started.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const headers =
+        config.columns.map(column =>
+            `<th>${escapeHTML(column[1])}</th>`
+        ).join("");
+
+
+    const rows =
+        records.map(record => {
+
+            const cells = config.columns.map(column => {
+
+                const value = record[column[0]];
+
+                return `
+                    <td>${formatValue(value)}</td>
+                `;
+
+            }).join("");
+
+
+            const pk =
+                escapeHTML(
+                    record[config.primaryKey]
+                );
+
+
+            return `
+
+                <tr>
+
+                    ${cells}
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <button
+                                class="edit-btn"
+                                data-action="edit"
+                                data-id="${pk}">
+
+                                Edit
+
+                            </button>
+
+                            <button
+                                class="delete-btn"
+                                data-action="delete"
+                                data-id="${pk}">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+
+    tableArea.innerHTML = `
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        ${headers}
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    ${rows}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    `;
+
+
+    tableArea.querySelectorAll(
+        "[data-action]"
+    ).forEach(button => {
+
+        button.addEventListener("click",function() {
+
+            const id = this.dataset.id;
+
+            const action = this.dataset.action;
+
+            const record = currentRecords.find(
+                item =>
+                    String(item[config.primaryKey]) === id
+            );
+
+            if(!record) {
+                return;
+            }
+
+            if(action === "edit") {
+                openForm(record);
+            }
+
+            if(action === "delete") {
+                deleteRecord(record);
+            }
+
+        });
+
+    });
+
+}
+
+
+/* ==========================================
+   14. DYNAMIC FORM BUILDER
+========================================== */
+
+function openForm(record = null) {
+
+    editingRecord = record;
+
+    const config =
+        moduleConfig[currentModule];
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        record ? "Edit Record" : "Create New Record";
+
+
+    const fields =
+        document.getElementById("formFields");
+
+
+    fields.innerHTML = "";
+
+
+    config.fields.forEach(field => {
+
+        const existing =
+            record ? record[field.name] : null;
+
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.className =
+            "form-group " +
+            (field.type === "textarea" ? "full-width" : "");
+
+
+        const label =
+            document.createElement("label");
+
+        label.textContent = field.label;
+
+        label.htmlFor = "field_" + field.name;
+
+        wrapper.appendChild(label);
+
+
+        let input;
+
+
+        if(field.type === "textarea") {
+
+            input =
+                document.createElement("textarea");
+
+            input.rows = 3;
+
+            input.className = "input";
+
+
+        } else if(field.type === "select") {
+
+            input =
+                document.createElement("select");
+
+            input.className = "input";
+
+            field.options.forEach(option => {
+
+                const element =
+                    document.createElement("option");
+
+                element.value = option;
+
+                element.textContent =
+                    option.replaceAll("_"," ");
+
+                input.appendChild(element);
+
+            });
+
+
+        } else if(field.type === "checkbox") {
+
+            input =
+                document.createElement("input");
+
+            input.type = "checkbox";
+
+            input.style.width = "18px";
+
+            input.style.height = "18px";
+
+
+        } else {
+
+            input =
+                document.createElement("input");
+
+            input.type =
+                field.type || "text";
+
+            input.className = "input";
+
+        }
+
+
+        input.id = "field_" + field.name;
+
+        input.name = field.name;
+
+        input.required = Boolean(field.required);
+
+
+        if(field.type === "checkbox") {
+
+            input.checked =
+                Boolean(existing);
+
+        } else if(existing !== null &&
+                  existing !== undefined) {
+
+            input.value = existing;
+
+        }
+
+
+        wrapper.appendChild(input);
+
+        fields.appendChild(wrapper);
+
+    });
+
+
+    document.getElementById(
+        "formMessage"
+    ).textContent = "";
+
+
+    document.getElementById(
+        "modalOverlay"
+    ).hidden = false;
+
+}
+
+
+function closeForm() {
+
+    document.getElementById(
+        "modalOverlay"
+    ).hidden = true;
+
+    editingRecord = null;
+
+}
+
+
+document.getElementById(
+    "closeModal"
+).addEventListener("click",closeForm);
+
+
+document.getElementById(
+    "cancelModal"
+).addEventListener("click",closeForm);
+
+
+/* ==========================================
+   15. SAVE RECORD
+========================================== */
+
+document.getElementById(
+    "recordForm"
+).addEventListener("submit",async function(event) {
+
+    event.preventDefault();
+
+    const config =
+        moduleConfig[currentModule];
+
+    const payload = {};
+
+
+    for(const field of config.fields) {
+
+        const input =
+            document.getElementById(
+                "field_" + field.name
+            );
+
+        let value;
+
+        if(field.type === "checkbox") {
+
+            value = input.checked;
+
+        } else {
+
+            value = input.value.trim();
+
+            if(
+                value === "" &&
+                field.type !== "text" &&
+                field.required !== true
+            ) {
+                value = null;
+            }
+
+            if(
+                value === "" &&
+                field.required !== true
+            ) {
+                value = null;
+            }
+
+        }
+
+        payload[field.name] = value;
+
+    }
+
+
+    if(!editingRecord) {
+
+        payload.created_by =
+            currentUser.id;
+
+    }
+
+
+    const saveButton =
+        document.getElementById("saveButton");
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = "Saving...";
+
+
+    try {
+
+        let result;
+
+
+        if(editingRecord) {
+
+            result = await supabase
+                .from(config.table)
+                .update(payload)
+                .eq(
+                    config.primaryKey,
+                    editingRecord[config.primaryKey]
+                );
+
+
+        } else {
+
+            result = await supabase
+                .from(config.table)
+                .insert(payload);
+
+        }
+
+
+        if(result.error) {
+            throw result.error;
+        }
+
+
+        closeForm();
+
+        showToast(
+            editingRecord
+            ? "Record updated successfully."
+            : "Record created successfully."
+        );
+
+
+        await loadRecords();
+
+    } catch(error) {
+
+        document.getElementById(
+            "formMessage"
+        ).textContent = error.message;
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent = "Save Record";
+
+    }
+
+});
+
+
+/* ==========================================
+   16. DELETE RECORD
+========================================== */
+
+async function deleteRecord(record) {
+
+    const config =
+        moduleConfig[currentModule];
+
+
+    const confirmed = confirm(
+        "Permanently delete this record? " +
+        "This action cannot be undone."
+    );
+
+    if(!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        const {
+            error
+        } = await supabase
+            .from(config.table)
+            .delete()
+            .eq(
+                config.primaryKey,
+                record[config.primaryKey]
+            );
+
+
+        if(error) {
+            throw error;
+        }
+
+
+        showToast("Record deleted.");
+
+        await loadRecords();
+
+    } catch(error) {
+
+        showToast(error.message,true);
+
+    }
+
+}
+
+
+/* ==========================================
+   17. CSV EXPORT
+========================================== */
+
+function exportCSV() {
+
+    const config =
+        moduleConfig[currentModule];
+
+    if(!currentRecords.length) {
+
+        showToast("No records available to export.",true);
+
+        return;
+
+    }
+
+
+    const columns = config.columns.map(
+        column => column[0]
+    );
+
+
+    const csvCell = value => {
+
+        let content = "";
+
+        if(value === null || value === undefined) {
+            content = "";
+        } else if(typeof value === "object") {
+            content = JSON.stringify(value);
+        } else {
+            content = String(value);
+        }
+
+        return '"' +
+            content.replace(/"/g,'""') +
+            '"';
+
+    };
+
+
+    const lines = [
+
+        columns.map(csvCell).join(","),
+
+        ...currentRecords.map(record =>
+            columns.map(column =>
+                csvCell(record[column])
+            ).join(",")
+        )
+
+    ];
+
+
+    const blob = new Blob(
+        ["\uFEFF" + lines.join("\r\n")],
+        {type:"text/csv;charset=utf-8;"}
+    );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        "ARQISEN_" +
+        currentModule +
+        "_" +
+        new Date().toISOString().slice(0,10) +
+        ".csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* ==========================================
+   18. INITIAL SESSION
+========================================== */
+
+async function initialise() {
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabase.auth.getSession();
+
+
+        if(error) {
+            throw error;
+        }
+
+
+        if(data.session?.user) {
+
+            await activateApplication(
+                data.session.user
+            );
+
+        }
+
+    } catch(error) {
+
+        document.getElementById(
+            "loginMessage"
+        ).textContent = error.message;
+
+    }
+
+}
+
+
+/* ==========================================
+   19. AUTH STATE MONITOR
+========================================== */
+
+supabase.auth.onAuthStateChange(
+    (event,session) => {
+
+        if(event === "SIGNED_OUT") {
+
+            currentUser = null;
+
+            document.getElementById(
+                "appShell"
+            ).hidden = true;
+
+            document.getElementById(
+                "loginScreen"
+            ).hidden = false;
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   20. START
+========================================== */
+
+initialise();
+
+</script>
+
+</body>
+
+</html>
